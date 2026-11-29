@@ -167,6 +167,38 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
         <span class="tag">Geneforge 1</span>
       </div>
     </div>
+    <div class="project-item">
+      <div class="cheat-row">
+        <span class="cheat-label" id="lbl-cheats-7">Cheats</span>
+        <button class="cheat-btn btn-view" onclick="openPopup('hexen2')">ⓘ View</button>
+      </div>
+      <div class="itch-widget">
+        <iframe frameborder="0" src="https://itch.io/embed/5469940?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
+          <a href="https://artgenerator.itch.io/hexen-2-trainer">Hexen II Trainer by ArtGenerator</a>
+        </iframe>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Steam</span>
+        <span class="tag">Windows x64</span>
+        <span class="tag">Hexen II</span>
+      </div>
+    </div>
+    <div class="project-item">
+      <div class="cheat-row">
+        <span class="cheat-label" id="lbl-cheats-8">Cheats</span>
+        <button class="cheat-btn btn-view" onclick="openPopup('enclave')">ⓘ View</button>
+      </div>
+      <div class="itch-widget">
+        <iframe frameborder="0" src="https://itch.io/embed/5477094?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
+          <a href="https://artgenerator.itch.io/enclave-trainer">Enclave Trainer by ArtGenerator</a>
+        </iframe>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Steam</span>
+        <span class="tag">Windows x64</span>
+        <span class="tag">Enclave</span>
+      </div>
+    </div>
   </div>
   <p class="section-title" id="sec-reqs">Requirements</p>
   <div class="info-grid">
@@ -277,6 +309,30 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
   </ul>
   <span class="cheat-close" onclick="closePopup()">✕</span>
 </div>
+<div class="cheat-popup" id="popup-hexen2">
+  <h3 class="pop-title">Available Cheats</h3>
+  <ul>
+    <li><strong>Experience</strong> — <span id="hx-c1">the character gains experience much faster</span></li>
+    <li><strong>One Hit Kill</strong> — <span id="hx-c2">an enemy unit is killed by a single attack</span></li>
+    <li><strong>Attack Speed</strong> — <span id="hx-c3">increased combat speed with weapons or magic</span></li>
+    <li><strong>Super Jump</strong> — <span id="hx-c4">a significantly increased character jump height</span></li>
+    <li><strong>Invincibility</strong> — <span id="hx-c5">no damage taken</span></li>
+    <li><strong>Unlimited Mana</strong> — <span id="hx-c6">never run out of mana for spells</span></li>
+  </ul>
+  <span class="cheat-close" onclick="closePopup()">✕</span>
+</div>
+<div class="cheat-popup" id="popup-enclave">
+  <h3 class="pop-title">Available Cheats</h3>
+  <ul>
+    <li><strong>Coins</strong> — <span id="en-c1">coins are topped up to the amount required on the level</span></li>
+    <li><strong>Damage</strong> — <span id="en-c2">an enemy is killed by a single attack</span></li>
+    <li><strong>No Reload</strong> — <span id="en-c3">the bow and crossbow are always loaded and never run out of ammo</span></li>
+    <li><strong>Shopping</strong> — <span id="en-c4">equipment bought before a mission costs no gold</span></li>
+    <li><strong>Attack Speed</strong> — <span id="en-c5">much faster attacks with bows, crossbows and melee weapons</span></li>
+    <li><strong>Invincibility</strong> — <span id="en-c6">the character and escorted allies take no damage</span></li>
+  </ul>
+  <span class="cheat-close" onclick="closePopup()">✕</span>
+</div>
 <script>
 const translations = {
   en: {
@@ -318,7 +374,19 @@ const translations = {
     f5: "an enemy is killed by a single attack",
     f6: "adds up to 500 skill points to spend",
     f7: "the character is completely immune to attacks",
-    f8: "action points do not decrease during combat"
+    f8: "action points do not decrease during combat",
+    x1: "the character gains experience much faster",
+    x2: "an enemy unit is killed by a single attack",
+    x3: "increased combat speed with weapons or magic",
+    x4: "a significantly increased character jump height",
+    x5: "no damage taken",
+    x6: "never run out of mana for spells",
+    e1: "coins are topped up to the amount required on the level",
+    e2: "an enemy is killed by a single attack",
+    e3: "the bow and crossbow are always loaded and never run out of ammo",
+    e4: "equipment bought before a mission costs no gold",
+    e5: "much faster attacks with bows, crossbows and melee weapons",
+    e6: "the character and escorted allies take no damage"
   },
   pl: {
     desc: "Dedykowane trainery dla platformy Steam",
@@ -359,7 +427,19 @@ const translations = {
     f5: "wróg ginie od jednego ataku",
     f6: "dodaje do 500 punktów umiejętności do wydania",
     f7: "postać jest całkowicie odporna na ataki",
-    f8: "punkty akcji nie maleją podczas walki"
+    f8: "punkty akcji nie maleją podczas walki",
+    x1: "postać zdobywa doświadczenie dużo szybciej",
+    x2: "wróg ginie od jednego ataku",
+    x3: "zwiększona szybkość walki bronią lub magią",
+    x4: "postać skacze znacznie wyżej",
+    x5: "brak otrzymywanych obrażeń",
+    x6: "mana na czary nigdy się nie kończy",
+    e1: "monety uzupełniane do liczby wymaganej na planszy",
+    e2: "wróg ginie od jednego ataku",
+    e3: "łuk i kusza zawsze załadowane, strzały i bełty nie ubywają",
+    e4: "ekwipunek kupowany przed misją nic nie kosztuje",
+    e5: "dużo szybsze ataki łukiem, kuszą i bronią białą",
+    e6: "postać i eskortowani sojusznicy nie otrzymują obrażeń"
   }
 };
 function setLang(lang){
@@ -375,6 +455,8 @@ function setLang(lang){
   document.getElementById('lbl-cheats-4').innerText = translations[lang].cheats;
   document.getElementById('lbl-cheats-5').innerText = translations[lang].cheats;
   document.getElementById('lbl-cheats-6').innerText = translations[lang].cheats;
+  document.getElementById('lbl-cheats-7').innerText = translations[lang].cheats;
+  document.getElementById('lbl-cheats-8').innerText = translations[lang].cheats;
   document.querySelectorAll('.btn-view').forEach(b => b.innerHTML = 'ⓘ ' + translations[lang].view);
   document.querySelectorAll('.pop-title').forEach(t => t.innerText = translations[lang].p_title);
   document.getElementById('footer-rights').innerText = translations[lang].rights;
@@ -388,6 +470,8 @@ function setLang(lang){
   for (let i = 1; i <= 3; i++) document.getElementById('sq-c'+i).innerText = translations[lang]['s'+i];
   for (let i = 1; i <= 6; i++) document.getElementById('gk-c'+i).innerText = translations[lang]['k'+i];
   for (let i = 1; i <= 8; i++) document.getElementById('gf-c'+i).innerText = translations[lang]['f'+i];
+  for (let i = 1; i <= 6; i++) document.getElementById('hx-c'+i).innerText = translations[lang]['x'+i];
+  for (let i = 1; i <= 6; i++) document.getElementById('en-c'+i).innerText = translations[lang]['e'+i];
   document.querySelectorAll('.lang-link').forEach(l => l.classList.remove('active'));
   event.target.classList.add('active');
 }
