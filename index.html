@@ -231,6 +231,22 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
         <span class="tag">Heretical</span>
       </div>
     </div>
+    <div class="project-item">
+      <div class="cheat-row">
+        <span class="cheat-label" id="lbl-cheats-11">Cheats</span>
+        <button class="cheat-btn btn-view" onclick="openPopup('aisc')">ⓘ View</button>
+      </div>
+      <div class="itch-widget">
+        <iframe frameborder="0" src="https://itch.io/embed/5520431?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
+          <a href="https://artgenerator.itch.io/ai-space-corps-trainer">AI Space Corps by ArtGenerator</a>
+        </iframe>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Steam</span>
+        <span class="tag">Windows x64</span>
+        <span class="tag">AI Space Corps</span>
+      </div>
+    </div>
   </div>
   <p class="section-title" id="sec-reqs">Requirements</p>
   <div class="info-grid">
@@ -392,6 +408,20 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
   </ul>
   <span class="cheat-close" onclick="closePopup()">✕</span>
 </div>
+<div class="cheat-popup" id="popup-aisc">
+  <h3 class="pop-title">Available Cheats</h3>
+  <ul>
+    <li><strong>Ammo</strong> — <span id="as-c1">special weapons never run out of ammo</span></li>
+    <li><strong>Speed</strong> — <span id="as-c2">ships move much faster</span></li>
+    <li><strong>Shield</strong> — <span id="as-c3">the deployed shield never runs out</span></li>
+    <li><strong>Damage</strong> — <span id="as-c4">much higher damage with every weapon</span></li>
+    <li><strong>Auto Aim</strong> — <span id="as-c5">shots fly at the nearest enemy unit</span></li>
+    <li><strong>Rate of Fire</strong> — <span id="as-c6">weapons fire much faster</span></li>
+    <li><strong>Invincibility</strong> — <span id="as-c7">no damage taken</span></li>
+    <li><strong>Overheating</strong> — <span id="as-c8">weapons never overheat</span></li>
+  </ul>
+  <span class="cheat-close" onclick="closePopup()">✕</span>
+</div>
 <script>
 const translations = {
   en: {
@@ -460,7 +490,15 @@ const translations = {
     t9: "tops up Luminous Frags by 20",
     t10: "removes all Luminous Frags",
     t11: "tops up Devotee's Burdens by 20",
-    t12: "removes all Devotee's Burdens"
+    t12: "removes all Devotee's Burdens",
+    q1: "special weapons never run out of ammo",
+    q2: "ships move much faster",
+    q3: "the deployed shield never runs out",
+    q4: "much higher damage with every weapon",
+    q5: "shots fly at the nearest enemy unit",
+    q6: "weapons fire much faster",
+    q7: "no damage taken",
+    q8: "weapons never overheat"
   },
   pl: {
     desc: "Dedykowane trainery dla platformy Steam",
@@ -528,7 +566,15 @@ const translations = {
     t9: "uzupełnia Luminous Frags o 20",
     t10: "usuwa wszystkie Luminous Frags",
     t11: "uzupełnia Devotee's Burdens o 20",
-    t12: "usuwa wszystkie Devotee's Burdens"
+    t12: "usuwa wszystkie Devotee's Burdens",
+    q1: "broń specjalna nigdy nie traci amunicji",
+    q2: "statki poruszają się dużo szybciej",
+    q3: "rozstawiona tarcza nigdy się nie wyczerpuje",
+    q4: "dużo większe obrażenia każdej broni",
+    q5: "pociski lecą w najbliższą wrogą jednostkę",
+    q6: "broń strzela dużo szybciej",
+    q7: "brak otrzymywanych obrażeń",
+    q8: "broń nigdy się nie przegrzewa"
   }
 };
 function setLang(lang){
@@ -548,6 +594,7 @@ function setLang(lang){
   document.getElementById('lbl-cheats-8').innerText = translations[lang].cheats;
   document.getElementById('lbl-cheats-9').innerText = translations[lang].cheats;
   document.getElementById('lbl-cheats-10').innerText = translations[lang].cheats;
+  document.getElementById('lbl-cheats-11').innerText = translations[lang].cheats;
   document.querySelectorAll('.btn-view').forEach(b => b.innerHTML = 'ⓘ ' + translations[lang].view);
   document.querySelectorAll('.pop-title').forEach(t => t.innerText = translations[lang].p_title);
   document.getElementById('footer-rights').innerText = translations[lang].rights;
@@ -565,6 +612,7 @@ function setLang(lang){
   for (let i = 1; i <= 6; i++) document.getElementById('en-c'+i).innerText = translations[lang]['e'+i];
   for (let i = 1; i <= 3; i++) document.getElementById('ec-c'+i).innerText = translations[lang]['o'+i];
   for (let i = 1; i <= 12; i++) document.getElementById('hr-c'+i).innerText = translations[lang]['t'+i];
+  for (let i = 1; i <= 8; i++) document.getElementById('as-c'+i).innerText = translations[lang]['q'+i];
   document.querySelectorAll('.lang-link').forEach(l => l.classList.remove('active'));
   event.target.classList.add('active');
 }
