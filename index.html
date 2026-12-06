@@ -295,6 +295,21 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
         <span class="tag">Anomaly Warzone Earth</span>
       </div>
     </div>
+    <div class="project-item">
+      <div class="cheat-row">
+        <span class="cheat-label" id="lbl-cheats-15">Cheats</span>
+        <button class="cheat-btn btn-view" onclick="openPopup('punisher')">ⓘ View</button>
+      </div>
+      <div class="itch-widget">
+        <iframe frameborder="0" src="https://itch.io/embed/5537847?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
+          <a href="https://artgenerator.itch.io/the-punisher-trainer">The Punisher by ArtGenerator</a>
+        </iframe>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Windows x64</span>
+        <span class="tag">The Punisher</span>
+      </div>
+    </div>
   </div>
   <p class="section-title" id="sec-reqs">Requirements</p>
   <div class="info-grid">
@@ -509,6 +524,19 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
   </ul>
   <span class="cheat-close" onclick="closePopup()">✕</span>
 </div>
+<div class="cheat-popup" id="popup-punisher">
+  <h3 class="pop-title">Available Cheats</h3>
+  <ul>
+    <li><strong>Ammo</strong> — <span id="pun-c1">unlimited ammo and no reloading</span></li>
+    <li><strong>Recoil</strong> — <span id="pun-c2">no weapon recoil</span></li>
+    <li><strong>Damage</strong> — <span id="pun-c3">higher damage</span></li>
+    <li><strong>Rate of Fire</strong> — <span id="pun-c4">faster shooting</span></li>
+    <li><strong>Invincibility</strong> — <span id="pun-c5">no damage taken</span></li>
+    <li><strong>Interrogation</strong> — <span id="pun-c6">easier interrogations</span></li>
+    <li><strong>Upgrade Points</strong> — <span id="pun-c7">adds upgrade points</span></li>
+  </ul>
+  <span class="cheat-close" onclick="closePopup()">✕</span>
+</div>
 <script>
 const translations = {
   en: {
@@ -606,7 +634,14 @@ const translations = {
     w2: "higher damage",
     w3: "adds in-game currency",
     w4: "faster shooting",
-    w5: "no damage taken"
+    w5: "no damage taken",
+    u1: "unlimited ammo and no reloading",
+    u2: "no weapon recoil",
+    u3: "higher damage",
+    u4: "faster shooting",
+    u5: "no damage taken",
+    u6: "easier interrogations",
+    u7: "adds upgrade points"
   },
   pl: {
     desc: "Dedykowane trainery dla platformy Steam",
@@ -703,7 +738,14 @@ const translations = {
     w2: "większe obrażenia",
     w3: "dodaje walutę gry",
     w4: "szybsze strzelanie",
-    w5: "brak otrzymywanych obrażeń"
+    w5: "brak otrzymywanych obrażeń",
+    u1: "nieskończona amunicja bez przeładowania",
+    u2: "brak odrzutu broni",
+    u3: "większe obrażenia",
+    u4: "szybsze strzelanie",
+    u5: "brak otrzymywanych obrażeń",
+    u6: "łatwiejsze przesłuchania",
+    u7: "dodaje punkty ulepszeń"
   }
 };
 function setLang(lang){
@@ -727,6 +769,7 @@ function setLang(lang){
   document.getElementById('lbl-cheats-12').innerText = translations[lang].cheats;
   document.getElementById('lbl-cheats-13').innerText = translations[lang].cheats;
   document.getElementById('lbl-cheats-14').innerText = translations[lang].cheats;
+  document.getElementById('lbl-cheats-15').innerText = translations[lang].cheats;
   document.querySelectorAll('.btn-view').forEach(b => b.innerHTML = 'ⓘ ' + translations[lang].view);
   document.querySelectorAll('.pop-title').forEach(t => t.innerText = translations[lang].p_title);
   document.getElementById('footer-rights').innerText = translations[lang].rights;
@@ -748,6 +791,7 @@ function setLang(lang){
   for (let i = 1; i <= 10; i++) document.getElementById('ser-c'+i).innerText = translations[lang]['z'+i];
   for (let i = 1; i <= 6; i++) document.getElementById('avp-c'+i).innerText = translations[lang]['v'+i];
   for (let i = 1; i <= 5; i++) document.getElementById('anm-c'+i).innerText = translations[lang]['w'+i];
+  for (let i = 1; i <= 7; i++) document.getElementById('pun-c'+i).innerText = translations[lang]['u'+i];
   document.querySelectorAll('.lang-link').forEach(l => l.classList.remove('active'));
   event.target.classList.add('active');
 }
