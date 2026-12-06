@@ -247,6 +247,22 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
         <span class="tag">AI Space Corps</span>
       </div>
     </div>
+    <div class="project-item">
+      <div class="cheat-row">
+        <span class="cheat-label" id="lbl-cheats-12">Cheats</span>
+        <button class="cheat-btn btn-view" onclick="openPopup('asseries')">ⓘ View</button>
+      </div>
+      <div class="itch-widget">
+        <iframe frameborder="0" src="https://itch.io/embed/5529912?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
+          <a href="https://artgenerator.itch.io/alien-shooter-series-trainer">Alien Shooter Series by ArtGenerator</a>
+        </iframe>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Steam</span>
+        <span class="tag">Windows x64</span>
+        <span class="tag">Alien Shooter Series</span>
+      </div>
+    </div>
   </div>
   <p class="section-title" id="sec-reqs">Requirements</p>
   <div class="info-grid">
@@ -422,6 +438,22 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
   </ul>
   <span class="cheat-close" onclick="closePopup()">✕</span>
 </div>
+<div class="cheat-popup" id="popup-asseries">
+  <h3 class="pop-title">Available Cheats</h3>
+  <ul>
+    <li><strong>Speed</strong> — <span id="ser-c1">faster character movement</span></li>
+    <li><strong>Ammo</strong> — <span id="ser-c2">adds ammo; Alien Shooter TD: unlimited ammo and no reloading</span></li>
+    <li><strong>Damage</strong> — <span id="ser-c3">higher damage</span></li>
+    <li><strong>Auto Aim</strong> — <span id="ser-c4">automatic target tracking</span></li>
+    <li><strong>Currency</strong> — <span id="ser-c5">adds in-game currency</span></li>
+    <li><strong>Materials</strong> — <span id="ser-c6">adds in-game materials (Alien Shooter TD only)</span></li>
+    <li><strong>Rate of Fire</strong> — <span id="ser-c7">faster shooting</span></li>
+    <li><strong>Skill Points</strong> — <span id="ser-c8">Alien Shooter 2: unlimited attribute points; Alien Shooter TD: adds skill points</span></li>
+    <li><strong>Invincibility</strong> — <span id="ser-c9">no damage taken</span></li>
+    <li><strong>Mission Cash</strong> — <span id="ser-c10">cash never drops below a set amount (Alien Shooter TD only)</span></li>
+  </ul>
+  <span class="cheat-close" onclick="closePopup()">✕</span>
+</div>
 <script>
 const translations = {
   en: {
@@ -498,7 +530,17 @@ const translations = {
     q5: "shots fly at the nearest enemy unit",
     q6: "weapons fire much faster",
     q7: "no damage taken",
-    q8: "weapons never overheat"
+    q8: "weapons never overheat",
+    z1: "faster character movement",
+    z2: "adds ammo; Alien Shooter TD: unlimited ammo and no reloading",
+    z3: "higher damage",
+    z4: "automatic target tracking",
+    z5: "adds in-game currency",
+    z6: "adds in-game materials (Alien Shooter TD only)",
+    z7: "faster shooting",
+    z8: "Alien Shooter 2: unlimited attribute points; Alien Shooter TD: adds skill points",
+    z9: "no damage taken",
+    z10: "cash never drops below a set amount (Alien Shooter TD only)"
   },
   pl: {
     desc: "Dedykowane trainery dla platformy Steam",
@@ -574,7 +616,17 @@ const translations = {
     q5: "pociski lecą w najbliższą wrogą jednostkę",
     q6: "broń strzela dużo szybciej",
     q7: "brak otrzymywanych obrażeń",
-    q8: "broń nigdy się nie przegrzewa"
+    q8: "broń nigdy się nie przegrzewa",
+    z1: "szybsze poruszanie się postaci",
+    z2: "dodaje amunicję; Alien Shooter TD: nieskończona amunicja bez przeładowania",
+    z3: "większe obrażenia",
+    z4: "automatyczne namierzanie celu",
+    z5: "dodaje walutę gry",
+    z6: "dodaje materiały (tylko Alien Shooter TD)",
+    z7: "szybsze strzelanie",
+    z8: "Alien Shooter 2: nielimitowane punkty atrybutów; Alien Shooter TD: dodaje punkty umiejętności",
+    z9: "brak otrzymywanych obrażeń",
+    z10: "gotówka nie spada poniżej ustalonej kwoty (tylko Alien Shooter TD)"
   }
 };
 function setLang(lang){
@@ -595,6 +647,7 @@ function setLang(lang){
   document.getElementById('lbl-cheats-9').innerText = translations[lang].cheats;
   document.getElementById('lbl-cheats-10').innerText = translations[lang].cheats;
   document.getElementById('lbl-cheats-11').innerText = translations[lang].cheats;
+  document.getElementById('lbl-cheats-12').innerText = translations[lang].cheats;
   document.querySelectorAll('.btn-view').forEach(b => b.innerHTML = 'ⓘ ' + translations[lang].view);
   document.querySelectorAll('.pop-title').forEach(t => t.innerText = translations[lang].p_title);
   document.getElementById('footer-rights').innerText = translations[lang].rights;
@@ -613,6 +666,7 @@ function setLang(lang){
   for (let i = 1; i <= 3; i++) document.getElementById('ec-c'+i).innerText = translations[lang]['o'+i];
   for (let i = 1; i <= 12; i++) document.getElementById('hr-c'+i).innerText = translations[lang]['t'+i];
   for (let i = 1; i <= 8; i++) document.getElementById('as-c'+i).innerText = translations[lang]['q'+i];
+  for (let i = 1; i <= 10; i++) document.getElementById('ser-c'+i).innerText = translations[lang]['z'+i];
   document.querySelectorAll('.lang-link').forEach(l => l.classList.remove('active'));
   event.target.classList.add('active');
 }
