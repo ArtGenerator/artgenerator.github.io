@@ -358,9 +358,12 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
 <div class="cheat-popup" id="popup-rip">
   <h3 class="pop-title">Available Cheats</h3>
   <ul>
-    <li><strong>Rapid Clip</strong> — <span id="rip-c1">fire rate and quick reload</span></li>
-    <li><strong>High Damage</strong> — <span id="rip-c2">increased weapon damage</span></li>
-    <li><strong>Infinite Health</strong> — <span id="rip-c3">damage resistance</span></li>
+    <li><strong>Skills</strong> — <span id="rip-c1">skills increased to the maximum level</span></li>
+    <li><strong>Reload</strong> — <span id="rip-c2">faster reloading</span></li>
+    <li><strong>Damage</strong> — <span id="rip-c3">higher damage</span></li>
+    <li><strong>Multishot</strong> — <span id="rip-c4">more bullets with every shot</span></li>
+    <li><strong>Rate of Fire</strong> — <span id="rip-c5">faster shooting</span></li>
+    <li><strong>Invincibility</strong> — <span id="rip-c6">no damage taken</span></li>
   </ul>
   <span class="cheat-close" onclick="closePopup()">✕</span>
 </div>
@@ -550,9 +553,12 @@ const translations = {
     view: "View",
     p_title: "Available Cheats",
     rights: "All rights reserved",
-    r1: "fire rate and quick reload",
-    r2: "increased weapon damage",
-    r3: "damage resistance",
+    r1: "skills increased to the maximum level",
+    r2: "faster reloading",
+    r3: "higher damage",
+    r4: "more bullets with every shot",
+    r5: "faster shooting",
+    r6: "no damage taken",
     h1: "freezes the amount of gold coins",
     h2: "freezes the amount of silver coins",
     h3: "adds up to a max value of 5,000 each",
@@ -654,9 +660,12 @@ const translations = {
     view: "Podgląd",
     p_title: "Dostępne Cheaty",
     rights: "Wszelkie prawa zastrzeżone",
-    r1: "szybkość strzelania i przeładowania",
-    r2: "zwiększone obrażenia broni",
-    r3: "odporność na obrażenia",
+    r1: "umiejętności na maksymalnym poziomie",
+    r2: "szybsze przeładowanie",
+    r3: "większe obrażenia",
+    r4: "więcej pocisków przy każdym strzale",
+    r5: "szybsze strzelanie",
+    r6: "brak otrzymywanych obrażeń",
     h1: "zamraża ilość złotych monet",
     h2: "zamraża ilość srebrnych monet",
     h3: "dodaje do 5000 złotych i srebrnych monet",
@@ -773,9 +782,7 @@ function setLang(lang){
   document.querySelectorAll('.btn-view').forEach(b => b.innerHTML = 'ⓘ ' + translations[lang].view);
   document.querySelectorAll('.pop-title').forEach(t => t.innerText = translations[lang].p_title);
   document.getElementById('footer-rights').innerText = translations[lang].rights;
-  document.getElementById('rip-c1').innerText = translations[lang].r1;
-  document.getElementById('rip-c2').innerText = translations[lang].r2;
-  document.getElementById('rip-c3').innerText = translations[lang].r3;
+  for (let i = 1; i <= 6; i++) document.getElementById('rip-c'+i).innerText = translations[lang]['r'+i];
   document.getElementById('hex-c1').innerText = translations[lang].h1;
   document.getElementById('hex-c2').innerText = translations[lang].h2;
   document.getElementById('hex-c3').innerText = translations[lang].h3;
