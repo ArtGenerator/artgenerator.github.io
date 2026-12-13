@@ -420,6 +420,53 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
         <span class="tag">Tom Clancy's Ghost Recon</span>
       </div>
     </div>
+    <div class="project-item">
+      <div class="cheat-row">
+        <span class="cheat-label" id="lbl-cheats-23">Cheats</span>
+        <button class="cheat-btn btn-view" onclick="openPopup('platypus')">ⓘ View</button>
+      </div>
+      <div class="itch-widget">
+        <iframe frameborder="0" src="https://itch.io/embed/5591729?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
+          <a href="https://artgenerator.itch.io/platypus-trainer">Platypus Series by ArtGenerator</a>
+        </iframe>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Steam</span>
+        <span class="tag">Windows x64</span>
+        <span class="tag">Platypus Series</span>
+      </div>
+    </div>
+    <div class="project-item">
+      <div class="cheat-row">
+        <span class="cheat-label" id="lbl-cheats-24">Cheats</span>
+        <button class="cheat-btn btn-view" onclick="openPopup('uncrowded')">ⓘ View</button>
+      </div>
+      <div class="itch-widget">
+        <iframe frameborder="0" src="https://itch.io/embed/5597159?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
+          <a href="https://artgenerator.itch.io/uncrowded-trainer">Uncrowded by ArtGenerator</a>
+        </iframe>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Windows x64</span>
+        <span class="tag">Uncrowded</span>
+      </div>
+    </div>
+    <div class="project-item">
+      <div class="cheat-row">
+        <span class="cheat-label" id="lbl-cheats-25">Cheats</span>
+        <button class="cheat-btn btn-view" onclick="openPopup('postmaster')">ⓘ View</button>
+      </div>
+      <div class="itch-widget">
+        <iframe frameborder="0" src="https://itch.io/embed/5597654?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
+          <a href="https://artgenerator.itch.io/post-master-trainer">Post Master by ArtGenerator</a>
+        </iframe>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Steam</span>
+        <span class="tag">Windows x64</span>
+        <span class="tag">Post Master</span>
+      </div>
+    </div>
   </div>
   <p class="section-title" id="sec-reqs">Requirements</p>
   <div class="info-grid">
@@ -735,6 +782,38 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
   </ul>
   <span class="cheat-close" onclick="closePopup()">✕</span>
 </div>
+<div class="cheat-popup" id="popup-platypus">
+  <h3 class="pop-title">Available Cheats</h3>
+  <ul>
+    <li><strong>Stars</strong> — <span id="pt-c1">star weapon bonus with unlimited duration</span></li>
+    <li><strong>Damage</strong> — <span id="pt-c2">higher damage</span></li>
+    <li><strong>Rate of Fire</strong> — <span id="pt-c3">faster shooting</span></li>
+    <li><strong>Invincibility</strong> — <span id="pt-c4">no damage taken</span></li>
+  </ul>
+  <span class="cheat-close" onclick="closePopup()">✕</span>
+</div>
+<div class="cheat-popup" id="popup-uncrowded">
+  <h3 class="pop-title">Available Cheats</h3>
+  <ul>
+    <li><strong>Ammo</strong> — <span id="uc-c1">unlimited ammo</span></li>
+    <li><strong>Speed</strong> — <span id="uc-c2">faster character movement</span></li>
+    <li><strong>Hunger</strong> — <span id="uc-c3">no hunger and thirst</span></li>
+    <li><strong>Damage</strong> — <span id="uc-c4">higher damage</span></li>
+    <li><strong>Crafting</strong> — <span id="uc-c5">instant crafting without resources</span></li>
+    <li><strong>Rate of Fire</strong> — <span id="uc-c6">faster shooting</span></li>
+    <li><strong>Invincibility</strong> — <span id="uc-c7">no damage taken</span></li>
+  </ul>
+  <span class="cheat-close" onclick="closePopup()">✕</span>
+</div>
+<div class="cheat-popup" id="popup-postmaster">
+  <h3 class="pop-title">Available Cheats</h3>
+  <ul>
+    <li><strong>Stars</strong> — <span id="pm-c1">tops up Bonus Stars to 100</span></li>
+    <li><strong>Money</strong> — <span id="pm-c2">money is not used up</span></li>
+    <li><strong>Work Time</strong> — <span id="pm-c3">post offices and vehicles work around the clock</span></li>
+  </ul>
+  <span class="cheat-close" onclick="closePopup()">✕</span>
+</div>
 <script>
 const translations = {
   en: {
@@ -885,7 +964,21 @@ const translations = {
     gr3: "no weapon recoil",
     gr4: "automatic target tracking",
     gr5: "no damage taken",
-    gr6: "adds combat points"
+    gr6: "adds combat points",
+    pt1: "star weapon bonus with unlimited duration",
+    pt2: "higher damage",
+    pt3: "faster shooting",
+    pt4: "no damage taken",
+    uc1: "unlimited ammo",
+    uc2: "faster character movement",
+    uc3: "no hunger and thirst",
+    uc4: "higher damage",
+    uc5: "instant crafting without resources",
+    uc6: "faster shooting",
+    uc7: "no damage taken",
+    pm1: "tops up Bonus Stars to 100",
+    pm2: "money is not used up",
+    pm3: "post offices and vehicles work around the clock"
   },
   pl: {
     desc: "Dedykowane trainery dla platformy Steam",
@@ -1035,7 +1128,21 @@ const translations = {
     gr3: "brak odrzutu broni",
     gr4: "automatyczne namierzanie celu",
     gr5: "brak otrzymywanych obrażeń",
-    gr6: "dodaje punkty bojowe"
+    gr6: "dodaje punkty bojowe",
+    pt1: "bonus broni z gwiazdki bez limitu czasu",
+    pt2: "większe obrażenia",
+    pt3: "szybsze strzelanie",
+    pt4: "brak otrzymywanych obrażeń",
+    uc1: "nieskończona amunicja",
+    uc2: "szybsze poruszanie się postaci",
+    uc3: "brak głodu i pragnienia",
+    uc4: "większe obrażenia",
+    uc5: "natychmiastowe wytwarzanie bez surowców",
+    uc6: "szybsze strzelanie",
+    uc7: "brak otrzymywanych obrażeń",
+    pm1: "doładowuje Bonus Stars do 100",
+    pm2: "pieniądze nie zużywają się",
+    pm3: "urzędy i pojazdy pracują całą dobę"
   }
 };
 function setLang(lang){
@@ -1067,6 +1174,9 @@ function setLang(lang){
   document.getElementById('lbl-cheats-20').innerText = translations[lang].cheats;
   document.getElementById('lbl-cheats-21').innerText = translations[lang].cheats;
   document.getElementById('lbl-cheats-22').innerText = translations[lang].cheats;
+  document.getElementById('lbl-cheats-23').innerText = translations[lang].cheats;
+  document.getElementById('lbl-cheats-24').innerText = translations[lang].cheats;
+  document.getElementById('lbl-cheats-25').innerText = translations[lang].cheats;
   document.querySelectorAll('.btn-view').forEach(b => b.innerHTML = 'ⓘ ' + translations[lang].view);
   document.querySelectorAll('.pop-title').forEach(t => t.innerText = translations[lang].p_title);
   document.getElementById('footer-rights').innerText = translations[lang].rights;
@@ -1094,6 +1204,9 @@ function setLang(lang){
   for (let i = 1; i <= 7; i++) document.getElementById('sv-c'+i).innerText = translations[lang]['sv'+i];
   for (let i = 1; i <= 7; i++) document.getElementById('gt-c'+i).innerText = translations[lang]['gt'+i];
   for (let i = 1; i <= 6; i++) document.getElementById('gr-c'+i).innerText = translations[lang]['gr'+i];
+  for (let i = 1; i <= 4; i++) document.getElementById('pt-c'+i).innerText = translations[lang]['pt'+i];
+  for (let i = 1; i <= 7; i++) document.getElementById('uc-c'+i).innerText = translations[lang]['uc'+i];
+  for (let i = 1; i <= 3; i++) document.getElementById('pm-c'+i).innerText = translations[lang]['pm'+i];
   document.querySelectorAll('.lang-link').forEach(l => l.classList.remove('active'));
   event.target.classList.add('active');
 }
