@@ -485,6 +485,37 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
     </div>
     <div class="project-item">
       <div class="cheat-row">
+        <span class="cheat-label" id="lbl-cheats-28">Cheats</span>
+        <button class="cheat-btn btn-view" onclick="openPopup('graxia')">ⓘ View</button>
+      </div>
+      <div class="itch-widget">
+        <iframe frameborder="0" src="https://itch.io/embed/5598964?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
+          <a href="https://artgenerator.itch.io/guardians-of-graxia-trainer">Guardians of Graxia by ArtGenerator</a>
+        </iframe>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Steam</span>
+        <span class="tag">Windows x64</span>
+        <span class="tag">Guardians of Graxia</span>
+      </div>
+    </div>
+    <div class="project-item">
+      <div class="cheat-row">
+        <span class="cheat-label" id="lbl-cheats-29">Cheats</span>
+        <button class="cheat-btn btn-view" onclick="openPopup('xmen')">ⓘ View</button>
+      </div>
+      <div class="itch-widget">
+        <iframe frameborder="0" src="https://itch.io/embed/5602817?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
+          <a href="https://artgenerator.itch.io/x-men-trainer">X-Men The Official Game by ArtGenerator</a>
+        </iframe>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Windows x64</span>
+        <span class="tag">X-Men The Official Game</span>
+      </div>
+    </div>
+    <div class="project-item">
+      <div class="cheat-row">
         <span class="cheat-label" id="lbl-cheats-27">Cheats</span>
         <button class="cheat-btn btn-view" onclick="openPopup('freedomforce')">ⓘ View</button>
       </div>
@@ -859,6 +890,26 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
   </ul>
   <span class="cheat-close" onclick="closePopup()">✕</span>
 </div>
+<div class="cheat-popup" id="popup-graxia">
+  <h3 class="pop-title">Available Cheats</h3>
+  <ul>
+    <li><strong>Mana</strong> — <span id="gx-c1">mana never decreases</span></li>
+    <li><strong>Damage</strong> — <span id="gx-c2">higher damage</span></li>
+    <li><strong>Invincibility</strong> — <span id="gx-c3">no damage taken</span></li>
+  </ul>
+  <span class="cheat-close" onclick="closePopup()">✕</span>
+</div>
+<div class="cheat-popup" id="popup-xmen">
+  <h3 class="pop-title">Available Cheats</h3>
+  <ul>
+    <li><strong>Ability</strong> — <span id="xm-c1">special abilities are always ready</span></li>
+    <li><strong>Damage</strong> — <span id="xm-c2">higher damage</span></li>
+    <li><strong>Costumes</strong> — <span id="xm-c3">unlocks all costumes</span></li>
+    <li><strong>Invincibility</strong> — <span id="xm-c4">no damage taken</span></li>
+    <li><strong>Attack Speed</strong> — <span id="xm-c5">faster weapon attacks</span></li>
+  </ul>
+  <span class="cheat-close" onclick="closePopup()">✕</span>
+</div>
 <div class="cheat-popup" id="popup-freedomforce">
   <h3 class="pop-title">Available Cheats</h3>
   <ul>
@@ -1044,6 +1095,14 @@ const translations = {
     fp5: "faster countdown",
     fp6: "stops the wave countdown and the mission timer",
     fp7: "no damage taken",
+    gx1: "mana never decreases",
+    gx2: "higher damage",
+    gx3: "no damage taken",
+    xm1: "special abilities are always ready",
+    xm2: "higher damage",
+    xm3: "unlocks all costumes",
+    xm4: "no damage taken",
+    xm5: "faster weapon attacks",
     ff1: "faster character movement",
     ff2: "unlocks all heroes and their origin stories",
     ff3: "unlimited energy",
@@ -1222,6 +1281,14 @@ const translations = {
     fp5: "szybsze odliczanie",
     fp6: "zatrzymuje odliczanie do fali i licznik misji",
     fp7: "brak otrzymywanych obrażeń",
+    gx1: "mana nie maleje",
+    gx2: "większe obrażenia",
+    gx3: "brak otrzymywanych obrażeń",
+    xm1: "zdolności specjalne są zawsze gotowe",
+    xm2: "większe obrażenia",
+    xm3: "odblokowuje wszystkie stroje",
+    xm4: "brak otrzymywanych obrażeń",
+    xm5: "szybsze ataki bronią",
     ff1: "szybsze poruszanie się postaci",
     ff2: "odblokowuje wszystkich bohaterów i ich historie origin",
     ff3: "nieskończona energia",
@@ -1265,6 +1332,8 @@ function setLang(lang){
   document.getElementById('lbl-cheats-25').innerText = translations[lang].cheats;
   document.getElementById('lbl-cheats-26').innerText = translations[lang].cheats;
   document.getElementById('lbl-cheats-27').innerText = translations[lang].cheats;
+  document.getElementById('lbl-cheats-28').innerText = translations[lang].cheats;
+  document.getElementById('lbl-cheats-29').innerText = translations[lang].cheats;
   document.querySelectorAll('.btn-view').forEach(b => b.innerHTML = 'ⓘ ' + translations[lang].view);
   document.querySelectorAll('.pop-title').forEach(t => t.innerText = translations[lang].p_title);
   document.getElementById('footer-rights').innerText = translations[lang].rights;
@@ -1296,6 +1365,8 @@ function setLang(lang){
   for (let i = 1; i <= 7; i++) document.getElementById('uc-c'+i).innerText = translations[lang]['uc'+i];
   for (let i = 1; i <= 3; i++) document.getElementById('pm-c'+i).innerText = translations[lang]['pm'+i];
   for (let i = 1; i <= 7; i++) document.getElementById('fp-c'+i).innerText = translations[lang]['fp'+i];
+  for (let i = 1; i <= 3; i++) document.getElementById('gx-c'+i).innerText = translations[lang]['gx'+i];
+  for (let i = 1; i <= 5; i++) document.getElementById('xm-c'+i).innerText = translations[lang]['xm'+i];
   for (let i = 1; i <= 7; i++) document.getElementById('ff-c'+i).innerText = translations[lang]['ff'+i];
   document.querySelectorAll('.lang-link').forEach(l => l.classList.remove('active'));
   event.target.classList.add('active');
