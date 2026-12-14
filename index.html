@@ -530,6 +530,22 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
         <span class="tag">Freedom Force</span>
       </div>
     </div>
+    <div class="project-item">
+      <div class="cheat-row">
+        <span class="cheat-label" id="lbl-cheats-30">Cheats</span>
+        <button class="cheat-btn btn-view" onclick="openPopup('fate')">ⓘ View</button>
+      </div>
+      <div class="itch-widget">
+        <iframe frameborder="0" src="https://itch.io/embed/5610324?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
+          <a href="https://artgenerator.itch.io/fate-trainer">Fate by ArtGenerator</a>
+        </iframe>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Steam</span>
+        <span class="tag">Windows x64</span>
+        <span class="tag">FATE</span>
+      </div>
+    </div>
   </div>
   <p class="section-title" id="sec-reqs">Requirements</p>
   <div class="info-grid">
@@ -923,6 +939,26 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
   </ul>
   <span class="cheat-close" onclick="closePopup()">✕</span>
 </div>
+<div class="cheat-popup" id="popup-fate">
+  <h3 class="pop-title">Available Cheats</h3>
+  <ul>
+    <li><strong>Fame</strong> — <span id="ft-c1">adds Fame</span></li>
+    <li><strong>Speed</strong> — <span id="ft-c2">faster character movement</span></li>
+    <li><strong>Mana</strong> — <span id="ft-c3">unlimited mana</span></li>
+    <li><strong>Damage</strong> — <span id="ft-c4">higher damage</span></li>
+    <li><strong>Damage</strong> — <span id="ft-c5">higher damage that pierces resistances</span></li>
+    <li><strong>Currency</strong> — <span id="ft-c6">adds in-game currency</span></li>
+    <li><strong>Summons</strong> — <span id="ft-c7">summoned creatures stay without a time limit</span></li>
+    <li><strong>Experience</strong> — <span id="ft-c8">faster experience gain</span></li>
+    <li><strong>Stat Points</strong> — <span id="ft-c9">adds stat points</span></li>
+    <li><strong>Skill Points</strong> — <span id="ft-c10">adds skill points</span></li>
+    <li><strong>Invincibility</strong> — <span id="ft-c11">no damage taken</span></li>
+    <li><strong>Attack Speed</strong> — <span id="ft-c12">faster weapon attacks and spellcasting</span></li>
+    <li><strong>Reset Stat Points</strong> — <span id="ft-c13">removes unspent stat points</span></li>
+    <li><strong>Reset Skill Points</strong> — <span id="ft-c14">removes unspent skill points</span></li>
+  </ul>
+  <span class="cheat-close" onclick="closePopup()">✕</span>
+</div>
 <script>
 const translations = {
   en: {
@@ -1109,7 +1145,21 @@ const translations = {
     ff4: "higher damage",
     ff5: "adds Prestige",
     ff6: "no damage taken",
-    ff7: "faster weapon attacks"
+    ff7: "faster weapon attacks",
+    ft1: "adds Fame",
+    ft2: "faster character movement",
+    ft3: "unlimited mana",
+    ft4: "higher damage",
+    ft5: "higher damage that pierces resistances",
+    ft6: "adds in-game currency",
+    ft7: "summoned creatures stay without a time limit",
+    ft8: "faster experience gain",
+    ft9: "adds stat points",
+    ft10: "adds skill points",
+    ft11: "no damage taken",
+    ft12: "faster weapon attacks and spellcasting",
+    ft13: "removes unspent stat points",
+    ft14: "removes unspent skill points"
   },
   pl: {
     desc: "Dedykowane trainery dla platformy Steam",
@@ -1295,7 +1345,21 @@ const translations = {
     ff4: "większe obrażenia",
     ff5: "dodaje prestiż",
     ff6: "brak otrzymywanych obrażeń",
-    ff7: "szybsze ataki bronią"
+    ff7: "szybsze ataki bronią",
+    ft1: "dodaje sławę",
+    ft2: "szybsze poruszanie się postaci",
+    ft3: "nieskończona mana",
+    ft4: "większe obrażenia",
+    ft5: "większe obrażenia przebijające odporności",
+    ft6: "dodaje walutę gry",
+    ft7: "przywołane stworzenia zostają bez limitu czasu",
+    ft8: "szybsze zdobywanie doświadczenia",
+    ft9: "dodaje punkty statystyk",
+    ft10: "dodaje punkty umiejętności",
+    ft11: "brak otrzymywanych obrażeń",
+    ft12: "szybsze ataki bronią i rzucanie zaklęć",
+    ft13: "usuwa niewydane punkty statystyk",
+    ft14: "usuwa niewydane punkty umiejętności"
   }
 };
 function setLang(lang){
@@ -1334,6 +1398,7 @@ function setLang(lang){
   document.getElementById('lbl-cheats-27').innerText = translations[lang].cheats;
   document.getElementById('lbl-cheats-28').innerText = translations[lang].cheats;
   document.getElementById('lbl-cheats-29').innerText = translations[lang].cheats;
+  document.getElementById('lbl-cheats-30').innerText = translations[lang].cheats;
   document.querySelectorAll('.btn-view').forEach(b => b.innerHTML = 'ⓘ ' + translations[lang].view);
   document.querySelectorAll('.pop-title').forEach(t => t.innerText = translations[lang].p_title);
   document.getElementById('footer-rights').innerText = translations[lang].rights;
@@ -1368,6 +1433,7 @@ function setLang(lang){
   for (let i = 1; i <= 3; i++) document.getElementById('gx-c'+i).innerText = translations[lang]['gx'+i];
   for (let i = 1; i <= 5; i++) document.getElementById('xm-c'+i).innerText = translations[lang]['xm'+i];
   for (let i = 1; i <= 7; i++) document.getElementById('ff-c'+i).innerText = translations[lang]['ff'+i];
+  for (let i = 1; i <= 14; i++) document.getElementById('ft-c'+i).innerText = translations[lang]['ft'+i];
   document.querySelectorAll('.lang-link').forEach(l => l.classList.remove('active'));
   event.target.classList.add('active');
 }
