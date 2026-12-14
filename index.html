@@ -483,6 +483,22 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
         <span class="tag">Forbidden Planet</span>
       </div>
     </div>
+    <div class="project-item">
+      <div class="cheat-row">
+        <span class="cheat-label" id="lbl-cheats-27">Cheats</span>
+        <button class="cheat-btn btn-view" onclick="openPopup('freedomforce')">ⓘ View</button>
+      </div>
+      <div class="itch-widget">
+        <iframe frameborder="0" src="https://itch.io/embed/5603509?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
+          <a href="https://artgenerator.itch.io/freedom-force-trainer">Freedom Force by ArtGenerator</a>
+        </iframe>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Steam</span>
+        <span class="tag">Windows x64</span>
+        <span class="tag">Freedom Force</span>
+      </div>
+    </div>
   </div>
   <p class="section-title" id="sec-reqs">Requirements</p>
   <div class="info-grid">
@@ -843,6 +859,19 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
   </ul>
   <span class="cheat-close" onclick="closePopup()">✕</span>
 </div>
+<div class="cheat-popup" id="popup-freedomforce">
+  <h3 class="pop-title">Available Cheats</h3>
+  <ul>
+    <li><strong>Speed</strong> — <span id="ff-c1">faster character movement</span></li>
+    <li><strong>Heroes</strong> — <span id="ff-c2">unlocks all heroes and their origin stories</span></li>
+    <li><strong>Energy</strong> — <span id="ff-c3">unlimited energy</span></li>
+    <li><strong>Damage</strong> — <span id="ff-c4">higher damage</span></li>
+    <li><strong>Prestige</strong> — <span id="ff-c5">adds Prestige</span></li>
+    <li><strong>Invincibility</strong> — <span id="ff-c6">no damage taken</span></li>
+    <li><strong>Attack Speed</strong> — <span id="ff-c7">faster weapon attacks</span></li>
+  </ul>
+  <span class="cheat-close" onclick="closePopup()">✕</span>
+</div>
 <script>
 const translations = {
   en: {
@@ -1014,7 +1043,14 @@ const translations = {
     fp4: "adds in-game currency",
     fp5: "faster countdown",
     fp6: "stops the wave countdown and the mission timer",
-    fp7: "no damage taken"
+    fp7: "no damage taken",
+    ff1: "faster character movement",
+    ff2: "unlocks all heroes and their origin stories",
+    ff3: "unlimited energy",
+    ff4: "higher damage",
+    ff5: "adds Prestige",
+    ff6: "no damage taken",
+    ff7: "faster weapon attacks"
   },
   pl: {
     desc: "Dedykowane trainery dla platformy Steam",
@@ -1185,7 +1221,14 @@ const translations = {
     fp4: "dodaje walutę gry",
     fp5: "szybsze odliczanie",
     fp6: "zatrzymuje odliczanie do fali i licznik misji",
-    fp7: "brak otrzymywanych obrażeń"
+    fp7: "brak otrzymywanych obrażeń",
+    ff1: "szybsze poruszanie się postaci",
+    ff2: "odblokowuje wszystkich bohaterów i ich historie origin",
+    ff3: "nieskończona energia",
+    ff4: "większe obrażenia",
+    ff5: "dodaje prestiż",
+    ff6: "brak otrzymywanych obrażeń",
+    ff7: "szybsze ataki bronią"
   }
 };
 function setLang(lang){
@@ -1221,6 +1264,7 @@ function setLang(lang){
   document.getElementById('lbl-cheats-24').innerText = translations[lang].cheats;
   document.getElementById('lbl-cheats-25').innerText = translations[lang].cheats;
   document.getElementById('lbl-cheats-26').innerText = translations[lang].cheats;
+  document.getElementById('lbl-cheats-27').innerText = translations[lang].cheats;
   document.querySelectorAll('.btn-view').forEach(b => b.innerHTML = 'ⓘ ' + translations[lang].view);
   document.querySelectorAll('.pop-title').forEach(t => t.innerText = translations[lang].p_title);
   document.getElementById('footer-rights').innerText = translations[lang].rights;
@@ -1252,6 +1296,7 @@ function setLang(lang){
   for (let i = 1; i <= 7; i++) document.getElementById('uc-c'+i).innerText = translations[lang]['uc'+i];
   for (let i = 1; i <= 3; i++) document.getElementById('pm-c'+i).innerText = translations[lang]['pm'+i];
   for (let i = 1; i <= 7; i++) document.getElementById('fp-c'+i).innerText = translations[lang]['fp'+i];
+  for (let i = 1; i <= 7; i++) document.getElementById('ff-c'+i).innerText = translations[lang]['ff'+i];
   document.querySelectorAll('.lang-link').forEach(l => l.classList.remove('active'));
   event.target.classList.add('active');
 }
