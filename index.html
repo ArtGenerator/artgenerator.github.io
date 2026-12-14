@@ -546,6 +546,38 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
         <span class="tag">FATE</span>
       </div>
     </div>
+    <div class="project-item">
+      <div class="cheat-row">
+        <span class="cheat-label" id="lbl-cheats-31">Cheats</span>
+        <button class="cheat-btn btn-view" onclick="openPopup('fsw')">ⓘ View</button>
+      </div>
+      <div class="itch-widget">
+        <iframe frameborder="0" src="https://itch.io/embed/5611264?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
+          <a href="https://artgenerator.itch.io/full-spectrum-warrior-trainer">Full Spectrum Warrior by ArtGenerator</a>
+        </iframe>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Steam</span>
+        <span class="tag">Windows x64</span>
+        <span class="tag">Full Spectrum Warrior</span>
+      </div>
+    </div>
+    <div class="project-item">
+      <div class="cheat-row">
+        <span class="cheat-label" id="lbl-cheats-32">Cheats</span>
+        <button class="cheat-btn btn-view" onclick="openPopup('fsw2')">ⓘ View</button>
+      </div>
+      <div class="itch-widget">
+        <iframe frameborder="0" src="https://itch.io/embed/5612199?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
+          <a href="https://artgenerator.itch.io/full-spectrum-warrior-ten-hammers-trainer">Full Spectrum Warrior Ten Hammers by ArtGenerator</a>
+        </iframe>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Steam</span>
+        <span class="tag">Windows x64</span>
+        <span class="tag">Full Spectrum Warrior Ten Hammers</span>
+      </div>
+    </div>
   </div>
   <p class="section-title" id="sec-reqs">Requirements</p>
   <div class="info-grid">
@@ -959,6 +991,25 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
   </ul>
   <span class="cheat-close" onclick="closePopup()">✕</span>
 </div>
+<div class="cheat-popup" id="popup-fsw">
+  <h3 class="pop-title">Available Cheats</h3>
+  <ul>
+    <li><strong>Cover</strong> — <span id="fs-c1">cover is not damaged by enemy fire</span></li>
+    <li><strong>Ammo</strong> — <span id="fs-c2">unlimited ammo</span></li>
+    <li><strong>Accuracy</strong> — <span id="fs-c3">shots always hit the target</span></li>
+    <li><strong>Invincibility</strong> — <span id="fs-c4">no damage taken</span></li>
+  </ul>
+  <span class="cheat-close" onclick="closePopup()">✕</span>
+</div>
+<div class="cheat-popup" id="popup-fsw2">
+  <h3 class="pop-title">Available Cheats</h3>
+  <ul>
+    <li><strong>Ammo</strong> — <span id="th-c1">unlimited ammo</span></li>
+    <li><strong>Accuracy</strong> — <span id="th-c2">shots always hit the target</span></li>
+    <li><strong>Invincibility</strong> — <span id="th-c3">no damage taken</span></li>
+  </ul>
+  <span class="cheat-close" onclick="closePopup()">✕</span>
+</div>
 <script>
 const translations = {
   en: {
@@ -1159,7 +1210,14 @@ const translations = {
     ft11: "no damage taken",
     ft12: "faster weapon attacks and spellcasting",
     ft13: "removes unspent stat points",
-    ft14: "removes unspent skill points"
+    ft14: "removes unspent skill points",
+    fs1: "cover is not damaged by enemy fire",
+    fs2: "unlimited ammo",
+    fs3: "shots always hit the target",
+    fs4: "no damage taken",
+    th1: "unlimited ammo",
+    th2: "shots always hit the target",
+    th3: "no damage taken"
   },
   pl: {
     desc: "Dedykowane trainery dla platformy Steam",
@@ -1359,7 +1417,14 @@ const translations = {
     ft11: "brak otrzymywanych obrażeń",
     ft12: "szybsze ataki bronią i rzucanie zaklęć",
     ft13: "usuwa niewydane punkty statystyk",
-    ft14: "usuwa niewydane punkty umiejętności"
+    ft14: "usuwa niewydane punkty umiejętności",
+    fs1: "osłona nie niszczy się od ostrzału wroga",
+    fs2: "nieskończona amunicja",
+    fs3: "strzały zawsze trafiają w cel",
+    fs4: "brak otrzymywanych obrażeń",
+    th1: "nieskończona amunicja",
+    th2: "strzały zawsze trafiają w cel",
+    th3: "brak otrzymywanych obrażeń"
   }
 };
 function setLang(lang){
@@ -1399,6 +1464,8 @@ function setLang(lang){
   document.getElementById('lbl-cheats-28').innerText = translations[lang].cheats;
   document.getElementById('lbl-cheats-29').innerText = translations[lang].cheats;
   document.getElementById('lbl-cheats-30').innerText = translations[lang].cheats;
+  document.getElementById('lbl-cheats-31').innerText = translations[lang].cheats;
+  document.getElementById('lbl-cheats-32').innerText = translations[lang].cheats;
   document.querySelectorAll('.btn-view').forEach(b => b.innerHTML = 'ⓘ ' + translations[lang].view);
   document.querySelectorAll('.pop-title').forEach(t => t.innerText = translations[lang].p_title);
   document.getElementById('footer-rights').innerText = translations[lang].rights;
@@ -1434,6 +1501,8 @@ function setLang(lang){
   for (let i = 1; i <= 5; i++) document.getElementById('xm-c'+i).innerText = translations[lang]['xm'+i];
   for (let i = 1; i <= 7; i++) document.getElementById('ff-c'+i).innerText = translations[lang]['ff'+i];
   for (let i = 1; i <= 14; i++) document.getElementById('ft-c'+i).innerText = translations[lang]['ft'+i];
+  for (let i = 1; i <= 4; i++) document.getElementById('fs-c'+i).innerText = translations[lang]['fs'+i];
+  for (let i = 1; i <= 3; i++) document.getElementById('th-c'+i).innerText = translations[lang]['th'+i];
   document.querySelectorAll('.lang-link').forEach(l => l.classList.remove('active'));
   event.target.classList.add('active');
 }
