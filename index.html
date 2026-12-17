@@ -642,6 +642,22 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
         <span class="tag">Guardians of Victoria</span>
       </div>
     </div>
+    <div class="project-item">
+      <div class="cheat-row">
+        <span class="cheat-label" id="lbl-cheats-37">Cheats</span>
+        <button class="cheat-btn btn-view" onclick="openPopup('actionalien')">ⓘ View</button>
+      </div>
+      <div class="itch-widget">
+        <iframe frameborder="0" data-src="https://itch.io/embed/5639369?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
+          <a href="https://artgenerator.itch.io/action-alien-series-trainer">Action Alien Series by ArtGenerator</a>
+        </iframe>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Steam</span>
+        <span class="tag">Windows x64</span>
+        <span class="tag">Action Alien Series</span>
+      </div>
+    </div>
   </div>
   <p class="section-title" id="sec-reqs">Requirements</p>
   <div class="info-grid">
@@ -1129,6 +1145,18 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
   </ul>
   <span class="cheat-close" onclick="closePopup()">✕</span>
 </div>
+<div class="cheat-popup" id="popup-actionalien">
+  <h3 class="pop-title">Available Cheats</h3>
+  <ul>
+    <li><strong>Ammo</strong> — <span id="aas-c1">unlimited ammo and no reloading</span></li>
+    <li><strong>Speed</strong> — <span id="aas-c2">faster character movement</span></li>
+    <li><strong>Damage</strong> — <span id="aas-c3">higher damage</span></li>
+    <li><strong>Currency</strong> — <span id="aas-c4">unlock perks and upgrades, credits never decrease (Action Alien, Tropical Mayhem)</span></li>
+    <li><strong>Rate of Fire</strong> — <span id="aas-c5">faster weapon attacks</span></li>
+    <li><strong>Invincibility</strong> — <span id="aas-c6">no damage taken</span></li>
+  </ul>
+  <span class="cheat-close" onclick="closePopup()">✕</span>
+</div>
 <script>
 const translations = {
   en: {
@@ -1367,7 +1395,13 @@ const translations = {
     gv5: "shield energy never runs out",
     gv6: "higher damage",
     gv7: "buildings never fall down",
-    gv8: "no damage taken"
+    gv8: "no damage taken",
+    aas1: "unlimited ammo and no reloading",
+    aas2: "faster character movement",
+    aas3: "higher damage",
+    aas4: "unlock perks and upgrades, credits never decrease (Action Alien, Tropical Mayhem)",
+    aas5: "faster weapon attacks",
+    aas6: "no damage taken"
   },
   pl: {
     desc: "Dedykowane trainery dla platformy Steam",
@@ -1605,7 +1639,13 @@ const translations = {
     gv5: "energia tarczy nigdy się nie kończy",
     gv6: "większe obrażenia",
     gv7: "budynki nie spadają",
-    gv8: "brak otrzymywanych obrażeń"
+    gv8: "brak otrzymywanych obrażeń",
+    aas1: "nieskończona amunicja bez przeładowania",
+    aas2: "szybsze poruszanie się postaci",
+    aas3: "większe obrażenia",
+    aas4: "odblokowywanie perków i ulepszeń, kredyty nie maleją (Action Alien, Tropical Mayhem)",
+    aas5: "szybsze ataki bronią",
+    aas6: "brak otrzymywanych obrażeń"
   }
 };
 function setLang(lang){
@@ -1651,6 +1691,7 @@ function setLang(lang){
   document.getElementById('lbl-cheats-34').innerText = translations[lang].cheats;
   document.getElementById('lbl-cheats-35').innerText = translations[lang].cheats;
   document.getElementById('lbl-cheats-36').innerText = translations[lang].cheats;
+  document.getElementById('lbl-cheats-37').innerText = translations[lang].cheats;
   document.querySelectorAll('.btn-view').forEach(b => b.innerHTML = 'ⓘ ' + translations[lang].view);
   document.querySelectorAll('.pop-title').forEach(t => t.innerText = translations[lang].p_title);
   document.getElementById('footer-rights').innerText = translations[lang].rights;
@@ -1692,6 +1733,7 @@ function setLang(lang){
   for (let i = 1; i <= 10; i++) document.getElementById('gu-c'+i).innerText = translations[lang]['gu'+i];
   for (let i = 1; i <= 10; i++) document.getElementById('gd-c'+i).innerText = translations[lang]['gd'+i];
   for (let i = 1; i <= 8; i++) document.getElementById('gv-c'+i).innerText = translations[lang]['gv'+i];
+  for (let i = 1; i <= 6; i++) document.getElementById('aas-c'+i).innerText = translations[lang]['aas'+i];
   document.querySelectorAll('.lang-link').forEach(l => l.classList.remove('active'));
   event.target.classList.add('active');
 }
