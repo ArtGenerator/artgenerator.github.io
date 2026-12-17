@@ -658,6 +658,22 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
         <span class="tag">Action Alien Series</span>
       </div>
     </div>
+    <div class="project-item">
+      <div class="cheat-row">
+        <span class="cheat-label" id="lbl-cheats-38">Cheats</span>
+        <button class="cheat-btn btn-view" onclick="openPopup('grimind')">ⓘ View</button>
+      </div>
+      <div class="itch-widget">
+        <iframe frameborder="0" data-src="https://itch.io/embed/5650260?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
+          <a href="https://artgenerator.itch.io/grimind-trainer">Grimind by ArtGenerator</a>
+        </iframe>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Steam</span>
+        <span class="tag">Windows x64</span>
+        <span class="tag">Grimind</span>
+      </div>
+    </div>
   </div>
   <p class="section-title" id="sec-reqs">Requirements</p>
   <div class="info-grid">
@@ -1157,6 +1173,15 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
   </ul>
   <span class="cheat-close" onclick="closePopup()">✕</span>
 </div>
+<div class="cheat-popup" id="popup-grimind">
+  <h3 class="pop-title">Available Cheats</h3>
+  <ul>
+    <li><strong>Jump</strong> — <span id="gm-c1">jump height doubled</span></li>
+    <li><strong>Speed</strong> — <span id="gm-c2">faster character movement</span></li>
+    <li><strong>Invincibility</strong> — <span id="gm-c3">no damage taken</span></li>
+  </ul>
+  <span class="cheat-close" onclick="closePopup()">✕</span>
+</div>
 <script>
 const translations = {
   en: {
@@ -1401,7 +1426,10 @@ const translations = {
     aas3: "higher damage",
     aas4: "unlock perks and upgrades, credits never decrease (Action Alien, Tropical Mayhem)",
     aas5: "faster weapon attacks",
-    aas6: "no damage taken"
+    aas6: "no damage taken",
+    gm1: "jump height doubled",
+    gm2: "faster character movement",
+    gm3: "no damage taken"
   },
   pl: {
     desc: "Dedykowane trainery dla platformy Steam",
@@ -1645,7 +1673,10 @@ const translations = {
     aas3: "większe obrażenia",
     aas4: "odblokowywanie perków i ulepszeń, kredyty nie maleją (Action Alien, Tropical Mayhem)",
     aas5: "szybsze ataki bronią",
-    aas6: "brak otrzymywanych obrażeń"
+    aas6: "brak otrzymywanych obrażeń",
+    gm1: "skok dwa razy wyższy",
+    gm2: "szybsze poruszanie się postaci",
+    gm3: "brak otrzymywanych obrażeń"
   }
 };
 function setLang(lang){
@@ -1692,6 +1723,7 @@ function setLang(lang){
   document.getElementById('lbl-cheats-35').innerText = translations[lang].cheats;
   document.getElementById('lbl-cheats-36').innerText = translations[lang].cheats;
   document.getElementById('lbl-cheats-37').innerText = translations[lang].cheats;
+  document.getElementById('lbl-cheats-38').innerText = translations[lang].cheats;
   document.querySelectorAll('.btn-view').forEach(b => b.innerHTML = 'ⓘ ' + translations[lang].view);
   document.querySelectorAll('.pop-title').forEach(t => t.innerText = translations[lang].p_title);
   document.getElementById('footer-rights').innerText = translations[lang].rights;
@@ -1734,6 +1766,7 @@ function setLang(lang){
   for (let i = 1; i <= 10; i++) document.getElementById('gd-c'+i).innerText = translations[lang]['gd'+i];
   for (let i = 1; i <= 8; i++) document.getElementById('gv-c'+i).innerText = translations[lang]['gv'+i];
   for (let i = 1; i <= 6; i++) document.getElementById('aas-c'+i).innerText = translations[lang]['aas'+i];
+  for (let i = 1; i <= 3; i++) document.getElementById('gm-c'+i).innerText = translations[lang]['gm'+i];
   document.querySelectorAll('.lang-link').forEach(l => l.classList.remove('active'));
   event.target.classList.add('active');
 }
