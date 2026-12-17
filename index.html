@@ -626,6 +626,22 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
         <span class="tag">Greed: Black Border</span>
       </div>
     </div>
+    <div class="project-item">
+      <div class="cheat-row">
+        <span class="cheat-label" id="lbl-cheats-36">Cheats</span>
+        <button class="cheat-btn btn-view" onclick="openPopup('victoria')">ⓘ View</button>
+      </div>
+      <div class="itch-widget">
+        <iframe loading="lazy" frameborder="0" src="https://itch.io/embed/5639207?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
+          <a href="https://artgenerator.itch.io/guardians-of-victoria-trainer">Guardians of Victoria by ArtGenerator</a>
+        </iframe>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Steam</span>
+        <span class="tag">Windows x64</span>
+        <span class="tag">Guardians of Victoria</span>
+      </div>
+    </div>
   </div>
   <p class="section-title" id="sec-reqs">Requirements</p>
   <div class="info-grid">
@@ -1099,6 +1115,20 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
   </ul>
   <span class="cheat-close" onclick="closePopup()">✕</span>
 </div>
+<div class="cheat-popup" id="popup-victoria">
+  <h3 class="pop-title">Available Cheats</h3>
+  <ul>
+    <li><strong>Jump</strong> — <span id="gv-c1">higher and longer jumps</span></li>
+    <li><strong>Speed</strong> — <span id="gv-c2">faster character movement</span></li>
+    <li><strong>Cloud</strong> — <span id="gv-c3">stops the Ripper's cloud</span></li>
+    <li><strong>Skills</strong> — <span id="gv-c4">adds skill points</span></li>
+    <li><strong>Shield</strong> — <span id="gv-c5">shield energy never runs out</span></li>
+    <li><strong>Damage</strong> — <span id="gv-c6">higher damage</span></li>
+    <li><strong>Platforms</strong> — <span id="gv-c7">buildings never fall down</span></li>
+    <li><strong>Invincibility</strong> — <span id="gv-c8">no damage taken</span></li>
+  </ul>
+  <span class="cheat-close" onclick="closePopup()">✕</span>
+</div>
 <script>
 const translations = {
   en: {
@@ -1329,7 +1359,15 @@ const translations = {
     gd7: "faster experience gain",
     gd8: "adds attribute points",
     gd9: "faster weapon attacks",
-    gd10: "no damage taken"
+    gd10: "no damage taken",
+    gv1: "higher and longer jumps",
+    gv2: "faster character movement",
+    gv3: "stops the Ripper's cloud",
+    gv4: "adds skill points",
+    gv5: "shield energy never runs out",
+    gv6: "higher damage",
+    gv7: "buildings never fall down",
+    gv8: "no damage taken"
   },
   pl: {
     desc: "Dedykowane trainery dla platformy Steam",
@@ -1559,7 +1597,15 @@ const translations = {
     gd7: "szybsze zdobywanie doświadczenia",
     gd8: "dodaje punkty atrybutów",
     gd9: "szybsze ataki bronią",
-    gd10: "brak otrzymywanych obrażeń"
+    gd10: "brak otrzymywanych obrażeń",
+    gv1: "wyższe i dłuższe skoki",
+    gv2: "szybsze poruszanie się postaci",
+    gv3: "zatrzymuje chmurę Rozpruwacza",
+    gv4: "dodaje punkty umiejętności",
+    gv5: "energia tarczy nigdy się nie kończy",
+    gv6: "większe obrażenia",
+    gv7: "budynki nie spadają",
+    gv8: "brak otrzymywanych obrażeń"
   }
 };
 function setLang(lang){
@@ -1604,6 +1650,7 @@ function setLang(lang){
   document.getElementById('lbl-cheats-33').innerText = translations[lang].cheats;
   document.getElementById('lbl-cheats-34').innerText = translations[lang].cheats;
   document.getElementById('lbl-cheats-35').innerText = translations[lang].cheats;
+  document.getElementById('lbl-cheats-36').innerText = translations[lang].cheats;
   document.querySelectorAll('.btn-view').forEach(b => b.innerHTML = 'ⓘ ' + translations[lang].view);
   document.querySelectorAll('.pop-title').forEach(t => t.innerText = translations[lang].p_title);
   document.getElementById('footer-rights').innerText = translations[lang].rights;
@@ -1644,6 +1691,7 @@ function setLang(lang){
   for (let i = 1; i <= 3; i++) document.getElementById('fe-c'+i).innerText = translations[lang]['fe'+i];
   for (let i = 1; i <= 10; i++) document.getElementById('gu-c'+i).innerText = translations[lang]['gu'+i];
   for (let i = 1; i <= 10; i++) document.getElementById('gd-c'+i).innerText = translations[lang]['gd'+i];
+  for (let i = 1; i <= 8; i++) document.getElementById('gv-c'+i).innerText = translations[lang]['gv'+i];
   document.querySelectorAll('.lang-link').forEach(l => l.classList.remove('active'));
   event.target.classList.add('active');
 }
