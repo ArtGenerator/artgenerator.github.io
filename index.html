@@ -13,7 +13,7 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TrainLab | Game Trainers for Steam</title>
+<title>TrainLab | Game Trainers for PC</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Segoe UI',Arial,sans-serif;background:#0a0a0a;color:#e0e0e0}
@@ -62,7 +62,7 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
 <body>
 <header>
   <h1><span class="red">Train</span><span class="white">Lab</span></h1>
-  <p id="header-desc">Dedicated game trainers for Steam platform</p>
+  <p id="header-desc">Dedicated trainers for PC games</p>
 </header>
 <nav class="nav-line">
   <a href="https://github.com/ArtGenerator">GitHub</a>
@@ -674,6 +674,54 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
         <span class="tag">Grimind</span>
       </div>
     </div>
+    <div class="project-item">
+      <div class="cheat-row">
+        <span class="cheat-label" id="lbl-cheats-39">Cheats</span>
+        <button class="cheat-btn btn-view" onclick="openPopup('legion')">ⓘ View</button>
+      </div>
+      <div class="itch-widget">
+        <iframe frameborder="0" data-src="https://itch.io/embed/5650668?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
+          <a href="https://artgenerator.itch.io/7th-legion-trainer">7th Legion by ArtGenerator</a>
+        </iframe>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Steam</span>
+        <span class="tag">Windows x64</span>
+        <span class="tag">7th Legion</span>
+      </div>
+    </div>
+    <div class="project-item">
+      <div class="cheat-row">
+        <span class="cheat-label" id="lbl-cheats-40">Cheats</span>
+        <button class="cheat-btn btn-view" onclick="openPopup('8bitboy')">ⓘ View</button>
+      </div>
+      <div class="itch-widget">
+        <iframe frameborder="0" data-src="https://itch.io/embed/5651643?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
+          <a href="https://artgenerator.itch.io/8bitboy-trainer">8BitBoy by ArtGenerator</a>
+        </iframe>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Steam</span>
+        <span class="tag">Windows x64</span>
+        <span class="tag">8BitBoy</span>
+      </div>
+    </div>
+    <div class="project-item">
+      <div class="cheat-row">
+        <span class="cheat-label" id="lbl-cheats-41">Cheats</span>
+        <button class="cheat-btn btn-view" onclick="openPopup('sunderfolk')">ⓘ View</button>
+      </div>
+      <div class="itch-widget">
+        <iframe frameborder="0" data-src="https://itch.io/embed/5663000?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
+          <a href="https://artgenerator.itch.io/sunderfolk-trainer">Sunderfolk by ArtGenerator</a>
+        </iframe>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Epic Games Store</span>
+        <span class="tag">Windows x64</span>
+        <span class="tag">Sunderfolk</span>
+      </div>
+    </div>
   </div>
   <p class="section-title" id="sec-reqs">Requirements</p>
   <div class="info-grid">
@@ -686,7 +734,7 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
         </svg>
       </div>
       <h4 id="box-platform">Platform</h4>
-      <p>Steam</p>
+      <p>Steam · Epic · Retail</p>
     </div>
     <div class="info-box">
       <div class="icon">
@@ -1182,10 +1230,53 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
   </ul>
   <span class="cheat-close" onclick="closePopup()">✕</span>
 </div>
+<div class="cheat-popup" id="popup-legion">
+  <h3 class="pop-title">Available Cheats</h3>
+  <ul>
+    <li><strong>Map</strong> — <span id="sl-c1">reveals the whole map</span></li>
+    <li><strong>Build</strong> — <span id="sl-c2">instant production</span></li>
+    <li><strong>Cards</strong> — <span id="sl-c3">battle cards are not used up</span></li>
+    <li><strong>Power</strong> — <span id="sl-c4">unlimited power</span></li>
+    <li><strong>Damage</strong> — <span id="sl-c5">higher damage</span></li>
+    <li><strong>Currency</strong> — <span id="sl-c6">credits never drop below your current balance</span></li>
+    <li><strong>Rate of Fire</strong> — <span id="sl-c7">faster weapon attacks</span></li>
+    <li><strong>Invincibility</strong> — <span id="sl-c8">no damage taken</span></li>
+  </ul>
+  <span class="cheat-close" onclick="closePopup()">✕</span>
+</div>
+<div class="cheat-popup" id="popup-8bitboy">
+  <h3 class="pop-title">Available Cheats</h3>
+  <ul>
+    <li><strong>Jump</strong> — <span id="eb-c1">jump height doubled</span></li>
+    <li><strong>Lives</strong> — <span id="eb-c2">unlimited lives</span></li>
+    <li><strong>Timer</strong> — <span id="eb-c3">stops the level timer</span></li>
+    <li><strong>Speed</strong> — <span id="eb-c4">faster character movement</span></li>
+    <li><strong>Boost</strong> — <span id="eb-c5">draws a random power-up</span></li>
+    <li><strong>Powerup</strong> — <span id="eb-c6">fire power-up always active</span></li>
+    <li><strong>Platforms</strong> — <span id="eb-c7">crumbling and sinking platforms stay in place</span></li>
+    <li><strong>Rate of Fire</strong> — <span id="eb-c8">faster weapon attacks</span></li>
+    <li><strong>Invincibility</strong> — <span id="eb-c9">no damage taken</span></li>
+  </ul>
+  <span class="cheat-close" onclick="closePopup()">✕</span>
+</div>
+<div class="cheat-popup" id="popup-sunderfolk">
+  <h3 class="pop-title">Available Cheats</h3>
+  <ul>
+    <li><strong>Talk</strong> — <span id="sf-c1">unlimited conversations in town</span></li>
+    <li><strong>Favors</strong> — <span id="sf-c2">tops up Favors and keeps them when buying</span></li>
+    <li><strong>Rounds</strong> — <span id="sf-c3">the round limit does not count down</span></li>
+    <li><strong>Damage</strong> — <span id="sf-c4">higher damage</span></li>
+    <li><strong>Currency</strong> — <span id="sf-c5">tops up gold and keeps it when buying</span></li>
+    <li><strong>Movement</strong> — <span id="sf-c6">movement range doubled</span></li>
+    <li><strong>Experience</strong> — <span id="sf-c7">faster experience gain</span></li>
+    <li><strong>Invincibility</strong> — <span id="sf-c8">no damage taken</span></li>
+  </ul>
+  <span class="cheat-close" onclick="closePopup()">✕</span>
+</div>
 <script>
 const translations = {
   en: {
-    desc: "Dedicated game trainers for Steam platform",
+    desc: "Dedicated trainers for PC games",
     trainers: "Available Trainers",
     reqs: "Requirements",
     platform: "Platform",
@@ -1429,10 +1520,35 @@ const translations = {
     aas6: "no damage taken",
     gm1: "jump height doubled",
     gm2: "faster character movement",
-    gm3: "no damage taken"
+    gm3: "no damage taken",
+    sl1: "reveals the whole map",
+    sl2: "instant production",
+    sl3: "battle cards are not used up",
+    sl4: "unlimited power",
+    sl5: "higher damage",
+    sl6: "credits never drop below your current balance",
+    sl7: "faster weapon attacks",
+    sl8: "no damage taken",
+    eb1: "jump height doubled",
+    eb2: "unlimited lives",
+    eb3: "stops the level timer",
+    eb4: "faster character movement",
+    eb5: "draws a random power-up",
+    eb6: "fire power-up always active",
+    eb7: "crumbling and sinking platforms stay in place",
+    eb8: "faster weapon attacks",
+    eb9: "no damage taken",
+    sf1: "unlimited conversations in town",
+    sf2: "tops up Favors and keeps them when buying",
+    sf3: "the round limit does not count down",
+    sf4: "higher damage",
+    sf5: "tops up gold and keeps it when buying",
+    sf6: "movement range doubled",
+    sf7: "faster experience gain",
+    sf8: "no damage taken"
   },
   pl: {
-    desc: "Dedykowane trainery dla platformy Steam",
+    desc: "Dedykowane trainery do gier na PC",
     trainers: "Dostępne Trainery",
     reqs: "Wymagania",
     platform: "Platforma",
@@ -1676,7 +1792,32 @@ const translations = {
     aas6: "brak otrzymywanych obrażeń",
     gm1: "skok dwa razy wyższy",
     gm2: "szybsze poruszanie się postaci",
-    gm3: "brak otrzymywanych obrażeń"
+    gm3: "brak otrzymywanych obrażeń",
+    sl1: "odkrywa całą mapę",
+    sl2: "natychmiastowa produkcja",
+    sl3: "karty bitewne nie zużywają się",
+    sl4: "nieograniczona energia",
+    sl5: "większe obrażenia",
+    sl6: "kredyty nigdy nie spadają poniżej obecnego stanu",
+    sl7: "szybsze ataki bronią",
+    sl8: "brak otrzymywanych obrażeń",
+    eb1: "skok dwa razy wyższy",
+    eb2: "nieskończone życia",
+    eb3: "zatrzymuje zegar poziomu",
+    eb4: "szybsze poruszanie się postaci",
+    eb5: "losuje dopalacz",
+    eb6: "dopalacz ognia zawsze aktywny",
+    eb7: "kruszące się i tonące platformy zostają na miejscu",
+    eb8: "szybsze ataki bronią",
+    eb9: "brak otrzymywanych obrażeń",
+    sf1: "nieograniczone rozmowy w mieście",
+    sf2: "uzupełnia Przysługi i zachowuje je przy zakupach",
+    sf3: "limit rund nie maleje",
+    sf4: "większe obrażenia",
+    sf5: "uzupełnia złoto i zachowuje je przy zakupach",
+    sf6: "podwojony zasięg ruchu",
+    sf7: "szybsze zdobywanie doświadczenia",
+    sf8: "brak otrzymywanych obrażeń"
   }
 };
 function setLang(lang){
@@ -1724,6 +1865,9 @@ function setLang(lang){
   document.getElementById('lbl-cheats-36').innerText = translations[lang].cheats;
   document.getElementById('lbl-cheats-37').innerText = translations[lang].cheats;
   document.getElementById('lbl-cheats-38').innerText = translations[lang].cheats;
+  document.getElementById('lbl-cheats-39').innerText = translations[lang].cheats;
+  document.getElementById('lbl-cheats-40').innerText = translations[lang].cheats;
+  document.getElementById('lbl-cheats-41').innerText = translations[lang].cheats;
   document.querySelectorAll('.btn-view').forEach(b => b.innerHTML = 'ⓘ ' + translations[lang].view);
   document.querySelectorAll('.pop-title').forEach(t => t.innerText = translations[lang].p_title);
   document.getElementById('footer-rights').innerText = translations[lang].rights;
@@ -1767,6 +1911,9 @@ function setLang(lang){
   for (let i = 1; i <= 8; i++) document.getElementById('gv-c'+i).innerText = translations[lang]['gv'+i];
   for (let i = 1; i <= 6; i++) document.getElementById('aas-c'+i).innerText = translations[lang]['aas'+i];
   for (let i = 1; i <= 3; i++) document.getElementById('gm-c'+i).innerText = translations[lang]['gm'+i];
+  for (let i = 1; i <= 8; i++) document.getElementById('sl-c'+i).innerText = translations[lang]['sl'+i];
+  for (let i = 1; i <= 9; i++) document.getElementById('eb-c'+i).innerText = translations[lang]['eb'+i];
+  for (let i = 1; i <= 8; i++) document.getElementById('sf-c'+i).innerText = translations[lang]['sf'+i];
   document.querySelectorAll('.lang-link').forEach(l => l.classList.remove('active'));
   event.target.classList.add('active');
 }
