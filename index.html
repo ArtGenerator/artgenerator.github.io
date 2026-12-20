@@ -27,6 +27,7 @@ header p{margin-top:8px;color:#888;font-size:.9em;letter-spacing:1px;text-transf
 .nav-line a:hover{color:#cc0000}
 main{max-width:900px;margin:40px auto;padding:0 20px}
 .section-title{font-size:.75em;letter-spacing:3px;text-transform:uppercase;color:#cc0000;margin-bottom:15px;border-bottom:1px solid #1f1f1f;padding-bottom:8px}
+.notice{background:#111;border:1px solid #1f1f1f;border-left:3px solid #cc0000;border-radius:4px;padding:18px 22px;margin-bottom:40px;display:flex;flex-direction:column;gap:10px;font-size:.9em;line-height:1.55;color:#ccc}
 .project-list{display:flex;flex-direction:column;gap:16px;margin-bottom:50px}
 .project-item{background:#111;border:1px solid #1f1f1f;border-left:3px solid #8b0000;padding:16px 20px;border-radius:4px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .project-item:hover{border-left-color:#cc0000;background:#161616}
@@ -69,6 +70,13 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
   <a href="https://artgenerator.itch.io">Itch.io</a>
 </nav>
 <main>
+  <p class="section-title" id="sec-notice">Notice</p>
+  <div class="notice">
+    <p id="notice-1">Please note: as of 20 December 2026, no further trainers will be published on itch.io. All existing trainers will remain available there, and paid trainers will continue to receive support until 31 March 2027.</p>
+    <p id="notice-2">Licence keys will remain active after that date, and paid trainers will be available until the pool of keys runs out.</p>
+    <p id="notice-3">Thank you to everyone who has downloaded our trainers. We hope they have made your gaming experience easier.</p>
+    <p id="notice-4">We wish all players a Merry Christmas and all the best for the New Year.</p>
+  </div>
   <p class="section-title" id="sec-trainers">Available Trainers</p>
   <div class="project-list">
     <div class="project-item">
@@ -1820,7 +1828,21 @@ const translations = {
     sf8: "brak otrzymywanych obrażeń"
   }
 };
+const notices = {
+  en: ["Notice",
+    "Please note: as of 20 December 2026, no further trainers will be published on itch.io. All existing trainers will remain available there, and paid trainers will continue to receive support until 31 March 2027.",
+    "Licence keys will remain active after that date, and paid trainers will be available until the pool of keys runs out.",
+    "Thank you to everyone who has downloaded our trainers. We hope they have made your gaming experience easier.",
+    "We wish all players a Merry Christmas and all the best for the New Year."],
+  pl: ["Informacja",
+    "Od 20 grudnia 2026 na itch.io nie będą publikowane kolejne trainery. Wszystkie dotychczasowe pozostaną tam dostępne, a wsparcie dla płatnych trainerów potrwa do 31 marca 2027.",
+    "Klucze licencyjne pozostaną aktywne także po tej dacie, a płatne trainery będą dostępne do wyczerpania puli kluczy.",
+    "Dziękujemy wszystkim, którzy pobrali nasze trainery. Mamy nadzieję, że ułatwiły Wam grę.",
+    "Życzymy wszystkim graczom wesołych świąt i wszystkiego najlepszego w nowym roku."],
+};
 function setLang(lang){
+  document.getElementById('sec-notice').innerText = notices[lang][0];
+  for (let i = 1; i <= 4; i++) document.getElementById('notice-' + i).innerText = notices[lang][i];
   document.getElementById('header-desc').innerText = translations[lang].desc;
   document.getElementById('sec-trainers').innerText = translations[lang].trainers;
   document.getElementById('sec-reqs').innerText = translations[lang].reqs;
