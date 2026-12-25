@@ -263,7 +263,7 @@ const storeIcons = {
 const usedStores = new Set(games.flatMap(g => g.stores));
 const storeColumns = [...[...usedStores].filter(s => !storeIcons[s]), ...Object.keys(storeIcons).filter(s => usedStores.has(s))];
 // PLATFORM na dole strony: tylko najważniejsze sklepy, a na końcu zawsze „Others” (trzy kropki) za całą resztę
-const mainStores = ['Steam', 'GOG', 'Epic', 'Retail'].map(s => storeIcons[s]);
+const mainStores = ['Epic', 'GOG', 'Steam', 'Retail'].map(s => storeIcons[s]);
 const otherStores = { name: 'Others', size: 28, line: true, path: 'M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zM7.6 12h.01M12 12h.01M16.4 12h.01' };
 document.getElementById('store-icons').replaceChildren(...[...mainStores, otherStores].map(icon => {
   const box = make('span');
