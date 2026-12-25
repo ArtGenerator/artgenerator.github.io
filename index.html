@@ -4,6 +4,8 @@
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HLJC9RDPK7"></script>
 <script>
+  // podgląd na własnym komputerze nie liczy się do statystyk
+  if (location.hostname === 'localhost') window['ga-disable-G-HLJC9RDPK7'] = true;
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
@@ -43,10 +45,8 @@ main{max-width:900px;margin:40px auto;padding:0 20px}
 .info-box h4{font-size:.7em;letter-spacing:2px;text-transform:uppercase;color:#cc0000;margin-bottom:6px}
 .info-box p{font-size:.85em;color:#ccc}
 .icon{font-size:22px;margin-bottom:8px;display:flex;justify-content:center;align-items:center;height:26px}
-.lang-toggle{display:flex;justify-content:center;gap:10px;margin-top:5px}
-.lang-link{color:#888;text-decoration:none;font-size:0.85em;cursor:pointer;font-weight:bold}
-.lang-link.active{color:#cc0000}
-.lang-link:hover{color:#fff}
+.info-box a{color:#ccc}
+.info-box a:hover{color:#fff}
 footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75em;color:#444}
 .cheat-popup{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#111;border:1px solid #22c55e;border-radius:6px;padding:22px 28px 36px;z-index:999;min-width:320px;max-width:calc(100vw - 16px);overflow-x:auto;box-shadow:0 0 30px rgba(34,197,94,.25)}
 .cheat-popup.active{display:block}
@@ -58,6 +58,46 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
 .cheat-close:hover{color:#ff4444}
 .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:998}
 .overlay.active{display:block}
+.app-panel{background:#111;border:1px solid #1f1f1f;border-left:3px solid #cc0000;border-radius:4px;padding:22px;margin-bottom:40px;display:flex;align-items:center;gap:28px}
+.app-text{flex:1;display:flex;flex-direction:column;gap:8px;font-size:.95em;line-height:1.55;color:#ccc}
+.app-side{display:flex;flex-direction:column;align-items:center;gap:8px}
+.download-btn{display:inline-block;background:#cc0000;color:#fff;border:1px solid #cc0000;border-radius:4px;padding:13px 26px;font-weight:700;font-size:.95em;letter-spacing:1px;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+a.download-btn:hover{background:#e00000}
+.download-btn.soon{background:#1a0000;color:#eab308;border-color:#3a0000}
+.app-note{font-size:.8em;color:#999;white-space:nowrap}
+.finder{margin-bottom:50px}
+.finder-bar{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.finder-input{flex:1;min-width:240px;display:flex;align-items:center;gap:10px;background:#111;border:1px solid #2a2a2a;border-radius:4px;padding:0 14px;height:44px;color:#888}
+.finder-input:focus-within{border-color:#cc0000}
+.finder-input input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:inherit;height:100%}
+.finder-input input::placeholder{color:#888}
+.finder-input input::-webkit-search-cancel-button{filter:invert(1) grayscale(1)}
+.filter{background:#111;border:1px solid #2a2a2a;border-radius:4px;color:#aaa;font:inherit;font-size:.8em;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:0 14px;height:44px;cursor:pointer}
+.filter:hover{color:#fff}
+.filter[aria-pressed=true]{border-color:#cc0000;color:#fff;background:#1a0000}
+.game-list{list-style:none;height:436px;overflow-y:auto;border:1px solid #1f1f1f;border-radius:4px;background:#0d0d0d;scrollbar-color:#3a0000 #0d0d0d}
+.game-list li{display:flex;align-items:center;gap:14px;padding:8px 14px;height:72px;border-bottom:1px solid #1a1a1a}
+.game-list li:hover{background:#161616}
+.game-thumb{width:39px;height:56px;border-radius:2px;background:#1a0000;flex:none;object-fit:cover}
+.game-name{flex:1;min-width:0}
+.game-name b{display:block;color:#fff;font-weight:600;line-height:1.3}
+.game-name span{font-size:.8em;color:#999}
+.game-stores{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.status{font-size:.75em;font-weight:700;letter-spacing:1px;text-transform:uppercase;width:112px;text-align:right;flex:none}
+.status.ready{color:#22c55e}
+.status.soon{color:#eab308}
+.game-list li.none{display:block;height:auto;border:0;padding:28px 20px;text-align:center;color:#ccc;line-height:1.6}
+.game-list li.none:hover{background:none}
+.none a{color:#ff4444}
+@media(max-width:640px){
+.app-panel{flex-direction:column;align-items:stretch;text-align:center}
+.game-stores{display:none}
+.status{width:86px}
+.finder-input{flex-basis:100%}
+.finder-bar{gap:8px}
+.filter{flex:1 1 auto;padding:0 8px;letter-spacing:0;white-space:nowrap}
+.info-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -68,8 +108,29 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
 <nav class="nav-line">
   <a href="https://github.com/ArtGenerator">GitHub</a>
   <a href="https://artgenerator.itch.io">Itch.io</a>
+  <a href="https://discord.gg/FEPfVj3vsk">Discord</a>
 </nav>
 <main>
+  <p class="section-title" id="sec-app">TrainLab application</p>
+  <div class="app-panel">
+    <div class="app-text">
+      <p>All trainers in one Windows application. Choose a game, start it and switch the cheats on with one key. TrainLab is intended for single-player use only.</p>
+    </div>
+    <div class="app-side" id="download"></div>
+  </div>
+  <p class="section-title" id="sec-finder">Find a game</p>
+  <div class="finder">
+    <div class="finder-bar">
+      <label class="finder-input">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.2" y2="16.2"/></svg>
+        <input id="game-search" type="search" placeholder="Search for a game" aria-label="Search for a game" autocomplete="off" spellcheck="false">
+      </label>
+      <button class="filter" data-filter="all"></button>
+      <button class="filter" data-filter="ready"></button>
+      <button class="filter" data-filter="soon"></button>
+    </div>
+    <ul class="game-list" id="game-list" tabindex="0" aria-live="polite"></ul>
+  </div>
   <p class="section-title" id="sec-notice">Notice</p>
   <div class="notice">
     <p id="notice-1">Please note: as of 20 December 2026, no further trainers will be published on itch.io. All existing trainers will remain available there, and paid trainers will continue to receive support until 31 March 2027.</p>
@@ -759,15 +820,12 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
     <div class="info-box">
       <div class="icon">
         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          <rect x="2.5" y="5" width="19" height="14" rx="2"/>
+          <polyline points="3.5 7 12 13 20.5 7"/>
         </svg>
       </div>
-      <h4 id="box-lang">Language</h4>
-      <div class="lang-toggle">
-        <span class="lang-link active" onclick="setLang('en')">EN</span>
-        <span style="color:#333">|</span>
-        <span class="lang-link" onclick="setLang('pl')">PL</span>
-      </div>
+      <h4>Contact</h4>
+      <p><a href="mailto:trainlabsoft@outlook.com">trainlabsoft@outlook.com</a></p>
     </div>
   </div>
 </main>
@@ -1281,664 +1339,67 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75
   </ul>
   <span class="cheat-close" onclick="closePopup()">✕</span>
 </div>
+<script src="games.js"></script>
 <script>
-const translations = {
-  en: {
-    desc: "Dedicated trainers for PC games",
-    trainers: "Available Trainers",
-    reqs: "Requirements",
-    platform: "Platform",
-    system: "System",
-    language: "Language",
-    cheats: "Cheats",
-    view: "View",
-    p_title: "Available Cheats",
-    rights: "All rights reserved",
-    r1: "skills increased to the maximum level",
-    r2: "faster reloading",
-    r3: "higher damage",
-    r4: "more bullets with every shot",
-    r5: "faster shooting",
-    r6: "no damage taken",
-    h1: "freezes the amount of gold coins",
-    h2: "freezes the amount of silver coins",
-    h3: "adds up to a max value of 5,000 each",
-    a1: "unlimited ammo and no reloading",
-    a2: "no recoil, bullets fly in a straight line",
-    a3: "weapon damage increased",
-    a4: "faster fire and more projectiles",
-    a5: "the entire team takes no damage",
-    a6: "weapons never overheat",
-    s1: "one apple counts as all apples in the level",
-    s2: "instant death, the level counts as completed",
-    s3: "jumps about two and a half times higher",
-    k1: "unlimited ammo and throwable items (throwing knives, grenades)",
-    k2: "the team's weapons deal much higher damage",
-    k3: "the team gains experience much faster",
-    k4: "characters move much farther in a single turn",
-    k5: "the team takes no damage",
-    k6: "all weapons work at the maximum level",
-    f1: "adds up to 10,000 coins",
-    f2: "unlimited carrying capacity",
-    f3: "the character gains experience much faster",
-    f4: "100% resistance to fire, poison and other elements",
-    f5: "an enemy is killed by a single attack",
-    f6: "adds up to 500 skill points to spend",
-    f7: "the character is completely immune to attacks",
-    f8: "action points do not decrease during combat",
-    x1: "the character gains experience much faster",
-    x2: "an enemy unit is killed by a single attack",
-    x3: "increased combat speed with weapons or magic",
-    x4: "a significantly increased character jump height",
-    x5: "no damage taken",
-    x6: "never run out of mana for spells",
-    e1: "coins are topped up to the amount required on the level",
-    e2: "an enemy is killed by a single attack",
-    e3: "the bow and crossbow are always loaded and never run out of ammo",
-    e4: "equipment bought before a mission costs no gold",
-    e5: "much faster attacks with bows, crossbows and melee weapons",
-    e6: "the character and escorted allies take no damage",
-    o1: "the campfire never goes out",
-    o2: "the flashlight and torches never run out",
-    o3: "character inventory expanded by 10",
-    t1: "character stats increased to 999",
-    t2: "gold never drops below your current balance",
-    t3: "no cooldown for special abilities",
-    t4: "faster experience gain",
-    t5: "no damage taken",
-    t6: "faster weapon attacks and spellcasting",
-    t7: "tops up Stray Stars by 20",
-    t8: "removes all Stray Stars",
-    t9: "tops up Luminous Frags by 20",
-    t10: "removes all Luminous Frags",
-    t11: "tops up Devotee's Burdens by 20",
-    t12: "removes all Devotee's Burdens",
-    q1: "special weapons never run out of ammo",
-    q2: "ships move much faster",
-    q3: "the deployed shield never runs out",
-    q4: "much higher damage with every weapon",
-    q5: "shots fly at the nearest enemy unit",
-    q6: "weapons fire much faster",
-    q7: "no damage taken",
-    q8: "weapons never overheat",
-    z1: "faster character movement",
-    z2: "adds ammo; Alien Shooter TD: unlimited ammo and no reloading",
-    z3: "higher damage",
-    z4: "automatic target tracking",
-    z5: "adds in-game currency",
-    z6: "adds in-game materials (Alien Shooter TD only)",
-    z7: "faster shooting",
-    z8: "Alien Shooter 2: unlimited attribute points; Alien Shooter TD: adds skill points",
-    z9: "no damage taken",
-    z10: "cash never drops below a set amount (Alien Shooter TD only)",
-    v1: "unlimited ammo and no reloading",
-    v2: "no limit on the number of active flares",
-    v3: "higher damage",
-    v4: "automatic target tracking",
-    v5: "faster shooting",
-    v6: "no damage taken",
-    w1: "unlimited use of the Repair ability",
-    w2: "higher damage",
-    w3: "adds in-game currency",
-    w4: "faster shooting",
-    w5: "no damage taken",
-    u1: "unlimited ammo and no reloading",
-    u2: "no weapon recoil",
-    u3: "higher damage",
-    u4: "faster shooting",
-    u5: "no damage taken",
-    u6: "easier interrogations",
-    u7: "adds upgrade points",
-    ws1: "faster character movement",
-    ws2: "no scope sway",
-    ws3: "unlimited ammo and no reloading",
-    ws4: "higher damage",
-    ws5: "faster shooting",
-    ws6: "no damage taken",
-    vh1: "syringes and runes are not used up",
-    vh2: "money never drops below your current amount",
-    vh3: "higher damage",
-    vh4: "faster experience gain",
-    vh5: "unlimited duration of stimulants",
-    vh6: "adds skill points",
-    vh7: "no damage taken",
-    vh8: "faster spellcasting",
-    vh9: "removes all active stimulant effects",
-    ns1: "shield never decreases",
-    ns2: "higher damage",
-    ns3: "faster shooting",
-    td1: "unlimited ammo and no reloading",
-    td2: "no weapon recoil",
-    td3: "automatic target tracking",
-    td4: "faster shooting",
-    td5: "no damage taken",
-    sv1: "unlimited ammo and no reloading",
-    sv2: "faster character movement",
-    sv3: "adds skill points up to the limit of 4 skills (Survivor Squad only)",
-    sv4: "higher damage",
-    sv5: "resources are not used up (Survivor Squad only)",
-    sv6: "faster shooting",
-    sv7: "no damage taken",
-    gt1: "higher damage",
-    gt2: "adds talent points (Grotesque Tactics 2 only)",
-    gt3: "adds in-game currency",
-    gt4: "more movement points (Grotesque Tactics 1 only)",
-    gt5: "higher initiative (Grotesque Tactics 2 only)",
-    gt6: "faster experience gain",
-    gt7: "no damage taken",
-    gr1: "faster character movement",
-    gr2: "unlimited ammo and no reloading",
-    gr3: "no weapon recoil",
-    gr4: "automatic target tracking",
-    gr5: "no damage taken",
-    gr6: "adds combat points",
-    pt1: "star weapon bonus with unlimited duration",
-    pt2: "higher damage",
-    pt3: "faster shooting",
-    pt4: "no damage taken",
-    uc1: "unlimited ammo",
-    uc2: "faster character movement",
-    uc3: "no hunger and thirst",
-    uc4: "higher damage",
-    uc5: "instant crafting without resources",
-    uc6: "faster shooting",
-    uc7: "no damage taken",
-    pm1: "tops up Bonus Stars to 100",
-    pm2: "money never drops below your current balance",
-    pm3: "post offices and vehicles work around the clock",
-    fp1: "unlimited fuel",
-    fp2: "instant building and upgrades",
-    fp3: "probes, mines and defence towers are not used up",
-    fp4: "adds in-game currency",
-    fp5: "faster countdown",
-    fp6: "stops the wave countdown and the mission timer",
-    fp7: "no damage taken",
-    gx1: "mana never decreases",
-    gx2: "higher damage",
-    gx3: "no damage taken",
-    xm1: "special abilities are always ready",
-    xm2: "higher damage",
-    xm3: "unlocks all costumes",
-    xm4: "no damage taken",
-    xm5: "faster weapon attacks",
-    ff1: "faster character movement",
-    ff2: "unlocks all heroes and their origin stories",
-    ff3: "unlimited energy",
-    ff4: "higher damage",
-    ff5: "adds Prestige",
-    ff6: "no damage taken",
-    ff7: "faster weapon attacks",
-    ft1: "adds Fame",
-    ft2: "faster character movement",
-    ft3: "unlimited mana",
-    ft4: "higher damage",
-    ft5: "higher damage that pierces resistances",
-    ft6: "adds in-game currency",
-    ft7: "summoned creatures stay without a time limit",
-    ft8: "faster experience gain",
-    ft9: "adds stat points",
-    ft10: "adds skill points",
-    ft11: "no damage taken",
-    ft12: "faster weapon attacks and spellcasting",
-    ft13: "removes unspent stat points",
-    ft14: "removes unspent skill points",
-    fs1: "cover is not damaged by enemy fire",
-    fs2: "unlimited ammo",
-    fs3: "shots always hit the target",
-    fs4: "no damage taken",
-    th1: "unlimited ammo",
-    th2: "shots always hit the target",
-    th3: "no damage taken",
-    fe1: "unlimited hints",
-    fe2: "stops the level timer",
-    fe3: "powerups are always charged",
-    gu1: "higher jumps",
-    gu2: "faster movement and attacks",
-    gu3: "unlocks all special moves and abilities",
-    gu4: "higher damage",
-    gu5: "Intenso is always charged",
-    gu6: "unlimited stamina",
-    gu7: "unlocks all costumes",
-    gu8: "adds gold coins",
-    gu9: "adds skull coins",
-    gu10: "no damage taken",
-    gd1: "unlimited dodge energy",
-    gd2: "shield never decreases",
-    gd3: "adds skill points",
-    gd4: "unlimited energy",
-    gd5: "higher damage, adjustable value",
-    gd6: "adds Ikarium",
-    gd7: "faster experience gain",
-    gd8: "adds attribute points",
-    gd9: "faster weapon attacks",
-    gd10: "no damage taken",
-    gv1: "higher and longer jumps",
-    gv2: "faster character movement",
-    gv3: "stops the Ripper's cloud",
-    gv4: "adds skill points",
-    gv5: "shield energy never runs out",
-    gv6: "higher damage",
-    gv7: "buildings never fall down",
-    gv8: "no damage taken",
-    aas1: "unlimited ammo and no reloading",
-    aas2: "faster character movement",
-    aas3: "higher damage",
-    aas4: "unlock perks and upgrades, credits never decrease (Action Alien, Tropical Mayhem)",
-    aas5: "faster weapon attacks",
-    aas6: "no damage taken",
-    gm1: "jump height doubled",
-    gm2: "faster character movement",
-    gm3: "no damage taken",
-    sl1: "reveals the whole map",
-    sl2: "instant production",
-    sl3: "battle cards are not used up",
-    sl4: "unlimited power",
-    sl5: "higher damage",
-    sl6: "credits never drop below your current balance",
-    sl7: "faster weapon attacks",
-    sl8: "no damage taken",
-    eb1: "jump height doubled",
-    eb2: "unlimited lives",
-    eb3: "stops the level timer",
-    eb4: "faster character movement",
-    eb5: "draws a random power-up",
-    eb6: "fire power-up always active",
-    eb7: "crumbling and sinking platforms stay in place",
-    eb8: "faster weapon attacks",
-    eb9: "no damage taken",
-    sf1: "unlimited conversations in town",
-    sf2: "tops up Favors and keeps them when buying",
-    sf3: "the round limit does not count down",
-    sf4: "higher damage",
-    sf5: "tops up gold and keeps it when buying",
-    sf6: "movement range doubled",
-    sf7: "faster experience gain",
-    sf8: "no damage taken"
-  },
-  pl: {
-    desc: "Dedykowane trainery do gier na PC",
-    trainers: "Dostępne Trainery",
-    reqs: "Wymagania",
-    platform: "Platforma",
-    system: "System",
-    language: "Język",
-    cheats: "Cheaty",
-    view: "Podgląd",
-    p_title: "Dostępne Cheaty",
-    rights: "Wszelkie prawa zastrzeżone",
-    r1: "umiejętności na maksymalnym poziomie",
-    r2: "szybsze przeładowanie",
-    r3: "większe obrażenia",
-    r4: "więcej pocisków przy każdym strzale",
-    r5: "szybsze strzelanie",
-    r6: "brak otrzymywanych obrażeń",
-    h1: "zamraża ilość złotych monet",
-    h2: "zamraża ilość srebrnych monet",
-    h3: "dodaje do 5000 złotych i srebrnych monet",
-    a1: "nieskończona amunicja bez przeładowania",
-    a2: "brak odrzutu, pociski lecą prosto",
-    a3: "obrażenia broni zwiększone",
-    a4: "szybsze strzelanie i więcej pocisków",
-    a5: "cała drużyna nie otrzymuje obrażeń",
-    a6: "broń nigdy się nie przegrzewa",
-    s1: "jedno jabłko liczy się jak wszystkie w poziomie",
-    s2: "natychmiastowa śmierć, poziom zostaje zaliczony",
-    s3: "skoki około dwa i pół raza wyższe",
-    k1: "nieskończona amunicja i przedmioty do rzucania (noże, granaty)",
-    k2: "broń drużyny zadaje dużo większe obrażenia",
-    k3: "drużyna zdobywa doświadczenie dużo szybciej",
-    k4: "postacie poruszają się dużo dalej w jednej turze",
-    k5: "drużyna nie otrzymuje obrażeń",
-    k6: "wszystkie bronie działają na maksymalnym poziomie",
-    f1: "dodaje do 10 000 monet",
-    f2: "nieograniczony udźwig",
-    f3: "postać zdobywa doświadczenie dużo szybciej",
-    f4: "100% odporności na ogień, truciznę i inne żywioły",
-    f5: "wróg ginie od jednego ataku",
-    f6: "dodaje do 500 punktów umiejętności do wydania",
-    f7: "postać jest całkowicie odporna na ataki",
-    f8: "punkty akcji nie maleją podczas walki",
-    x1: "postać zdobywa doświadczenie dużo szybciej",
-    x2: "wróg ginie od jednego ataku",
-    x3: "zwiększona szybkość walki bronią lub magią",
-    x4: "postać skacze znacznie wyżej",
-    x5: "brak otrzymywanych obrażeń",
-    x6: "mana na czary nigdy się nie kończy",
-    e1: "monety uzupełniane do liczby wymaganej na planszy",
-    e2: "wróg ginie od jednego ataku",
-    e3: "łuk i kusza zawsze załadowane, strzały i bełty nie ubywają",
-    e4: "ekwipunek kupowany przed misją nic nie kosztuje",
-    e5: "dużo szybsze ataki łukiem, kuszą i bronią białą",
-    e6: "postać i eskortowani sojusznicy nie otrzymują obrażeń",
-    o1: "ognisko nigdy nie gaśnie",
-    o2: "latarka i pochodnie nigdy się nie wyczerpują",
-    o3: "ekwipunek postaci powiększony o 10",
-    t1: "statystyki postaci zwiększone do 999",
-    t2: "złoto nigdy nie spada poniżej obecnego stanu",
-    t3: "brak czasu odnowienia zdolności specjalnych",
-    t4: "szybsze zdobywanie doświadczenia",
-    t5: "brak otrzymywanych obrażeń",
-    t6: "szybsze ataki bronią i rzucanie czarów",
-    t7: "uzupełnia Stray Stars o 20",
-    t8: "usuwa wszystkie Stray Stars",
-    t9: "uzupełnia Luminous Frags o 20",
-    t10: "usuwa wszystkie Luminous Frags",
-    t11: "uzupełnia Devotee's Burdens o 20",
-    t12: "usuwa wszystkie Devotee's Burdens",
-    q1: "broń specjalna nigdy nie traci amunicji",
-    q2: "statki poruszają się dużo szybciej",
-    q3: "rozstawiona tarcza nigdy się nie wyczerpuje",
-    q4: "dużo większe obrażenia każdej broni",
-    q5: "pociski lecą w najbliższą wrogą jednostkę",
-    q6: "broń strzela dużo szybciej",
-    q7: "brak otrzymywanych obrażeń",
-    q8: "broń nigdy się nie przegrzewa",
-    z1: "szybsze poruszanie się postaci",
-    z2: "dodaje amunicję; Alien Shooter TD: nieskończona amunicja bez przeładowania",
-    z3: "większe obrażenia",
-    z4: "automatyczne namierzanie celu",
-    z5: "dodaje walutę gry",
-    z6: "dodaje materiały (tylko Alien Shooter TD)",
-    z7: "szybsze strzelanie",
-    z8: "Alien Shooter 2: nielimitowane punkty atrybutów; Alien Shooter TD: dodaje punkty umiejętności",
-    z9: "brak otrzymywanych obrażeń",
-    z10: "gotówka nie spada poniżej ustalonej kwoty (tylko Alien Shooter TD)",
-    v1: "nieskończona amunicja bez przeładowania",
-    v2: "brak limitu aktywnych flar",
-    v3: "większe obrażenia",
-    v4: "automatyczne namierzanie celu",
-    v5: "szybsze strzelanie",
-    v6: "brak otrzymywanych obrażeń",
-    w1: "nieograniczone użycie zdolności Repair",
-    w2: "większe obrażenia",
-    w3: "dodaje walutę gry",
-    w4: "szybsze strzelanie",
-    w5: "brak otrzymywanych obrażeń",
-    u1: "nieskończona amunicja bez przeładowania",
-    u2: "brak odrzutu broni",
-    u3: "większe obrażenia",
-    u4: "szybsze strzelanie",
-    u5: "brak otrzymywanych obrażeń",
-    u6: "łatwiejsze przesłuchania",
-    u7: "dodaje punkty ulepszeń",
-    ws1: "szybsze poruszanie się postaci",
-    ws2: "brak kołysania lunety",
-    ws3: "nieskończona amunicja bez przeładowania",
-    ws4: "większe obrażenia",
-    ws5: "szybsze strzelanie",
-    ws6: "brak otrzymywanych obrażeń",
-    vh1: "strzykawki i runy nie zużywają się",
-    vh2: "pieniądze nie spadają poniżej obecnej kwoty",
-    vh3: "większe obrażenia",
-    vh4: "szybsze zdobywanie doświadczenia",
-    vh5: "nieograniczony czas działania stymulantów",
-    vh6: "dodaje punkty umiejętności",
-    vh7: "brak otrzymywanych obrażeń",
-    vh8: "szybsze rzucanie zaklęć",
-    vh9: "usuwa wszystkie aktywne efekty stymulantów",
-    ns1: "osłona nie maleje",
-    ns2: "większe obrażenia",
-    ns3: "szybsze strzelanie",
-    td1: "nieskończona amunicja bez przeładowania",
-    td2: "brak odrzutu broni",
-    td3: "automatyczne namierzanie celu",
-    td4: "szybsze strzelanie",
-    td5: "brak otrzymywanych obrażeń",
-    sv1: "nieskończona amunicja bez przeładowania",
-    sv2: "szybsze poruszanie się postaci",
-    sv3: "dodaje punkty umiejętności do limitu 4 umiejętności (tylko Survivor Squad)",
-    sv4: "większe obrażenia",
-    sv5: "zasoby nie zużywają się (tylko Survivor Squad)",
-    sv6: "szybsze strzelanie",
-    sv7: "brak otrzymywanych obrażeń",
-    gt1: "większe obrażenia",
-    gt2: "dodaje punkty talentów (tylko Grotesque Tactics 2)",
-    gt3: "dodaje walutę gry",
-    gt4: "więcej punktów ruchu (tylko Grotesque Tactics 1)",
-    gt5: "wyższa inicjatywa (tylko Grotesque Tactics 2)",
-    gt6: "szybsze zdobywanie doświadczenia",
-    gt7: "brak otrzymywanych obrażeń",
-    gr1: "szybsze poruszanie się postaci",
-    gr2: "nieskończona amunicja bez przeładowania",
-    gr3: "brak odrzutu broni",
-    gr4: "automatyczne namierzanie celu",
-    gr5: "brak otrzymywanych obrażeń",
-    gr6: "dodaje punkty bojowe",
-    pt1: "bonus broni z gwiazdki bez limitu czasu",
-    pt2: "większe obrażenia",
-    pt3: "szybsze strzelanie",
-    pt4: "brak otrzymywanych obrażeń",
-    uc1: "nieskończona amunicja",
-    uc2: "szybsze poruszanie się postaci",
-    uc3: "brak głodu i pragnienia",
-    uc4: "większe obrażenia",
-    uc5: "natychmiastowe wytwarzanie bez surowców",
-    uc6: "szybsze strzelanie",
-    uc7: "brak otrzymywanych obrażeń",
-    pm1: "doładowuje Bonus Stars do 100",
-    pm2: "pieniądze nie spadają poniżej obecnego stanu",
-    pm3: "urzędy i pojazdy pracują całą dobę",
-    fp1: "nieskończone paliwo",
-    fp2: "natychmiastowa budowa i ulepszenia",
-    fp3: "sondy, miny i wieże obronne nie zużywają się",
-    fp4: "dodaje walutę gry",
-    fp5: "szybsze odliczanie",
-    fp6: "zatrzymuje odliczanie do fali i licznik misji",
-    fp7: "brak otrzymywanych obrażeń",
-    gx1: "mana nie maleje",
-    gx2: "większe obrażenia",
-    gx3: "brak otrzymywanych obrażeń",
-    xm1: "zdolności specjalne są zawsze gotowe",
-    xm2: "większe obrażenia",
-    xm3: "odblokowuje wszystkie stroje",
-    xm4: "brak otrzymywanych obrażeń",
-    xm5: "szybsze ataki bronią",
-    ff1: "szybsze poruszanie się postaci",
-    ff2: "odblokowuje wszystkich bohaterów i ich historie origin",
-    ff3: "nieskończona energia",
-    ff4: "większe obrażenia",
-    ff5: "dodaje prestiż",
-    ff6: "brak otrzymywanych obrażeń",
-    ff7: "szybsze ataki bronią",
-    ft1: "dodaje sławę",
-    ft2: "szybsze poruszanie się postaci",
-    ft3: "nieskończona mana",
-    ft4: "większe obrażenia",
-    ft5: "większe obrażenia przebijające odporności",
-    ft6: "dodaje walutę gry",
-    ft7: "przywołane stworzenia zostają bez limitu czasu",
-    ft8: "szybsze zdobywanie doświadczenia",
-    ft9: "dodaje punkty statystyk",
-    ft10: "dodaje punkty umiejętności",
-    ft11: "brak otrzymywanych obrażeń",
-    ft12: "szybsze ataki bronią i rzucanie zaklęć",
-    ft13: "usuwa niewydane punkty statystyk",
-    ft14: "usuwa niewydane punkty umiejętności",
-    fs1: "osłona nie niszczy się od ostrzału wroga",
-    fs2: "nieskończona amunicja",
-    fs3: "strzały zawsze trafiają w cel",
-    fs4: "brak otrzymywanych obrażeń",
-    th1: "nieskończona amunicja",
-    th2: "strzały zawsze trafiają w cel",
-    th3: "brak otrzymywanych obrażeń",
-    fe1: "nieograniczone podpowiedzi",
-    fe2: "zatrzymuje zegar poziomu",
-    fe3: "dopalacze są zawsze naładowane",
-    gu1: "wyższe skoki",
-    gu2: "szybsze poruszanie się i ataki",
-    gu3: "odblokowuje wszystkie ciosy specjalne i zdolności",
-    gu4: "większe obrażenia",
-    gu5: "Intenso jest zawsze naładowane",
-    gu6: "nieskończona wytrzymałość",
-    gu7: "odblokowuje wszystkie stroje",
-    gu8: "dodaje złote monety",
-    gu9: "dodaje monety z czaszką",
-    gu10: "brak otrzymywanych obrażeń",
-    gd1: "nieskończona energia uników",
-    gd2: "osłona nie maleje",
-    gd3: "dodaje punkty umiejętności",
-    gd4: "nieskończona energia",
-    gd5: "większe obrażenia, regulowana wartość",
-    gd6: "dodaje Ikarium",
-    gd7: "szybsze zdobywanie doświadczenia",
-    gd8: "dodaje punkty atrybutów",
-    gd9: "szybsze ataki bronią",
-    gd10: "brak otrzymywanych obrażeń",
-    gv1: "wyższe i dłuższe skoki",
-    gv2: "szybsze poruszanie się postaci",
-    gv3: "zatrzymuje chmurę Rozpruwacza",
-    gv4: "dodaje punkty umiejętności",
-    gv5: "energia tarczy nigdy się nie kończy",
-    gv6: "większe obrażenia",
-    gv7: "budynki nie spadają",
-    gv8: "brak otrzymywanych obrażeń",
-    aas1: "nieskończona amunicja bez przeładowania",
-    aas2: "szybsze poruszanie się postaci",
-    aas3: "większe obrażenia",
-    aas4: "odblokowywanie perków i ulepszeń, kredyty nie maleją (Action Alien, Tropical Mayhem)",
-    aas5: "szybsze ataki bronią",
-    aas6: "brak otrzymywanych obrażeń",
-    gm1: "skok dwa razy wyższy",
-    gm2: "szybsze poruszanie się postaci",
-    gm3: "brak otrzymywanych obrażeń",
-    sl1: "odkrywa całą mapę",
-    sl2: "natychmiastowa produkcja",
-    sl3: "karty bitewne nie zużywają się",
-    sl4: "nieograniczona energia",
-    sl5: "większe obrażenia",
-    sl6: "kredyty nigdy nie spadają poniżej obecnego stanu",
-    sl7: "szybsze ataki bronią",
-    sl8: "brak otrzymywanych obrażeń",
-    eb1: "skok dwa razy wyższy",
-    eb2: "nieskończone życia",
-    eb3: "zatrzymuje zegar poziomu",
-    eb4: "szybsze poruszanie się postaci",
-    eb5: "losuje dopalacz",
-    eb6: "dopalacz ognia zawsze aktywny",
-    eb7: "kruszące się i tonące platformy zostają na miejscu",
-    eb8: "szybsze ataki bronią",
-    eb9: "brak otrzymywanych obrażeń",
-    sf1: "nieograniczone rozmowy w mieście",
-    sf2: "uzupełnia Przysługi i zachowuje je przy zakupach",
-    sf3: "limit rund nie maleje",
-    sf4: "większe obrażenia",
-    sf5: "uzupełnia złoto i zachowuje je przy zakupach",
-    sf6: "podwojony zasięg ruchu",
-    sf7: "szybsze zdobywanie doświadczenia",
-    sf8: "brak otrzymywanych obrażeń"
+// Aplikacja TrainLab: po wydaniu wpisz adres pliku – przycisk sam zmieni się z „wkrótce” na pobieranie.
+const DOWNLOAD_URL = '';
+const finderText = {
+  download: 'Download TrainLab', soonBtn: 'Coming soon', note: 'Windows 10/11 (x64)',
+  all: 'All', ready: 'In TrainLab', soon: 'Coming soon',
+  none: 'This game is not in TrainLab yet.', ask: 'Ask for it on Discord',
+  failed: 'The list could not be loaded. Please refresh the page.'
+};
+let finderFilter = 'all';
+// małe litery, bez akcentów i znaków: „spider man” znajdzie też „Spider-Man”
+const plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+const games = (window.GAMES || []).map(g => {
+  const words = plain(g.title);
+  // także skrót z pierwszych liter („fsw”) i pisownia bez odstępów
+  return { ...g, find: ' ' + words + ' ' + words.replace(/ /g, '') + ' ' + words.split(' ').map(w => w[0]).join('') + ' ' + plain(g.dev) };
+});
+function drawGames(){
+  const t = finderText, query = plain(document.getElementById('game-search').value).split(' ').filter(Boolean);
+  const hits = games.filter(g => query.every(w => g.find.includes(' ' + w) || (w.length > 2 && g.find.includes(w))));
+  // najpierw gry, w których szukane słowa zaczynają wyraz („rip” przed „Conscription”)
+  const rank = g => query.every(w => g.find.includes(' ' + w)) ? 0 : 1;
+  hits.sort((a, b) => rank(a) - rank(b));
+  document.querySelectorAll('.filter').forEach(b => {
+    const f = b.dataset.filter;
+    b.textContent = t[f] + ' (' + hits.filter(g => f === 'all' || g.status === f).length + ')';
+    b.setAttribute('aria-pressed', f === finderFilter);
+  });
+  const list = document.getElementById('game-list');
+  list.replaceChildren(...hits.filter(g => finderFilter === 'all' || g.status === finderFilter).map(g => {
+    const row = make('li'), name = make('div', 'game-name'), stores = make('div', 'game-stores');
+    let thumb = make('span', 'game-thumb');
+    if (g.thumb) { thumb = make('img', 'game-thumb'); thumb.loading = 'lazy'; thumb.alt = ''; thumb.src = 'thumbs/' + g.thumb; }
+    name.append(make('b', '', g.title), make('span', '', g.year));
+    stores.append(...g.stores.map(s => make('span', 'tag', s)));
+    row.append(thumb, name, stores, make('span', 'status ' + g.status, t[g.status]));
+    return row;
+  }));
+  if (!list.children.length) {
+    const row = make('li', 'none', hits.length ? '' : (games.length ? t.none : t.failed) + ' '), link = make('a', '', t.ask);
+    link.href = 'https://discord.gg/FEPfVj3vsk';
+    if (hits.length) row.textContent = '–'; else if (games.length) row.append(link);
+    list.append(row);
   }
-};
-const notices = {
-  en: ["Notice",
-    "Please note: as of 20 December 2026, no further trainers will be published on itch.io. All existing trainers will remain available there, and paid trainers will continue to receive support until 31 March 2027.",
-    "Licence keys will remain active after that date, and paid trainers will be available until the pool of keys runs out.",
-    "Thank you to everyone who has downloaded our trainers. We hope they have made your gaming experience easier.",
-    "We wish all players a Merry Christmas and all the best for the New Year."],
-  pl: ["Informacja",
-    "Od 20 grudnia 2026 na itch.io nie będą publikowane kolejne trainery. Wszystkie dotychczasowe pozostaną tam dostępne, a wsparcie dla płatnych trainerów potrwa do 31 marca 2027.",
-    "Klucze licencyjne pozostaną aktywne także po tej dacie, a płatne trainery będą dostępne do wyczerpania puli kluczy.",
-    "Dziękujemy wszystkim, którzy pobrali nasze trainery. Mamy nadzieję, że ułatwiły Wam grę.",
-    "Życzymy wszystkim graczom wesołych świąt i wszystkiego najlepszego w nowym roku."],
-};
-function setLang(lang){
-  document.getElementById('sec-notice').innerText = notices[lang][0];
-  for (let i = 1; i <= 4; i++) document.getElementById('notice-' + i).innerText = notices[lang][i];
-  document.getElementById('header-desc').innerText = translations[lang].desc;
-  document.getElementById('sec-trainers').innerText = translations[lang].trainers;
-  document.getElementById('sec-reqs').innerText = translations[lang].reqs;
-  document.getElementById('box-platform').innerText = translations[lang].platform;
-  document.getElementById('box-system').innerText = translations[lang].system;
-  document.getElementById('box-lang').innerText = translations[lang].language;
-  document.getElementById('lbl-cheats-1').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-2').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-3').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-4').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-5').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-6').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-7').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-8').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-9').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-10').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-11').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-12').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-13').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-14').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-15').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-16').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-17').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-18').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-19').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-20').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-21').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-22').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-23').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-24').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-25').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-26').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-27').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-28').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-29').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-30').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-31').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-32').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-33').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-34').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-35').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-36').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-37').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-38').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-39').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-40').innerText = translations[lang].cheats;
-  document.getElementById('lbl-cheats-41').innerText = translations[lang].cheats;
-  document.querySelectorAll('.btn-view').forEach(b => b.innerHTML = 'ⓘ ' + translations[lang].view);
-  document.querySelectorAll('.pop-title').forEach(t => t.innerText = translations[lang].p_title);
-  document.getElementById('footer-rights').innerText = translations[lang].rights;
-  for (let i = 1; i <= 6; i++) document.getElementById('rip-c'+i).innerText = translations[lang]['r'+i];
-  document.getElementById('hex-c1').innerText = translations[lang].h1;
-  document.getElementById('hex-c2').innerText = translations[lang].h2;
-  document.getElementById('hex-c3').innerText = translations[lang].h3;
-  for (let i = 1; i <= 6; i++) document.getElementById('ai-c'+i).innerText = translations[lang]['a'+i];
-  for (let i = 1; i <= 3; i++) document.getElementById('sq-c'+i).innerText = translations[lang]['s'+i];
-  for (let i = 1; i <= 6; i++) document.getElementById('gk-c'+i).innerText = translations[lang]['k'+i];
-  for (let i = 1; i <= 8; i++) document.getElementById('gf-c'+i).innerText = translations[lang]['f'+i];
-  for (let i = 1; i <= 6; i++) document.getElementById('hx-c'+i).innerText = translations[lang]['x'+i];
-  for (let i = 1; i <= 6; i++) document.getElementById('en-c'+i).innerText = translations[lang]['e'+i];
-  for (let i = 1; i <= 3; i++) document.getElementById('ec-c'+i).innerText = translations[lang]['o'+i];
-  for (let i = 1; i <= 12; i++) document.getElementById('hr-c'+i).innerText = translations[lang]['t'+i];
-  for (let i = 1; i <= 8; i++) document.getElementById('as-c'+i).innerText = translations[lang]['q'+i];
-  for (let i = 1; i <= 10; i++) document.getElementById('ser-c'+i).innerText = translations[lang]['z'+i];
-  for (let i = 1; i <= 6; i++) document.getElementById('avp-c'+i).innerText = translations[lang]['v'+i];
-  for (let i = 1; i <= 5; i++) document.getElementById('anm-c'+i).innerText = translations[lang]['w'+i];
-  for (let i = 1; i <= 7; i++) document.getElementById('pun-c'+i).innerText = translations[lang]['u'+i];
-  for (let i = 1; i <= 6; i++) document.getElementById('ws-c'+i).innerText = translations[lang]['ws'+i];
-  for (let i = 1; i <= 9; i++) document.getElementById('vh-c'+i).innerText = translations[lang]['vh'+i];
-  for (let i = 1; i <= 3; i++) document.getElementById('ns-c'+i).innerText = translations[lang]['ns'+i];
-  for (let i = 1; i <= 5; i++) document.getElementById('td-c'+i).innerText = translations[lang]['td'+i];
-  for (let i = 1; i <= 7; i++) document.getElementById('sv-c'+i).innerText = translations[lang]['sv'+i];
-  for (let i = 1; i <= 7; i++) document.getElementById('gt-c'+i).innerText = translations[lang]['gt'+i];
-  for (let i = 1; i <= 6; i++) document.getElementById('gr-c'+i).innerText = translations[lang]['gr'+i];
-  for (let i = 1; i <= 4; i++) document.getElementById('pt-c'+i).innerText = translations[lang]['pt'+i];
-  for (let i = 1; i <= 7; i++) document.getElementById('uc-c'+i).innerText = translations[lang]['uc'+i];
-  for (let i = 1; i <= 3; i++) document.getElementById('pm-c'+i).innerText = translations[lang]['pm'+i];
-  for (let i = 1; i <= 7; i++) document.getElementById('fp-c'+i).innerText = translations[lang]['fp'+i];
-  for (let i = 1; i <= 3; i++) document.getElementById('gx-c'+i).innerText = translations[lang]['gx'+i];
-  for (let i = 1; i <= 5; i++) document.getElementById('xm-c'+i).innerText = translations[lang]['xm'+i];
-  for (let i = 1; i <= 7; i++) document.getElementById('ff-c'+i).innerText = translations[lang]['ff'+i];
-  for (let i = 1; i <= 14; i++) document.getElementById('ft-c'+i).innerText = translations[lang]['ft'+i];
-  for (let i = 1; i <= 4; i++) document.getElementById('fs-c'+i).innerText = translations[lang]['fs'+i];
-  for (let i = 1; i <= 3; i++) document.getElementById('th-c'+i).innerText = translations[lang]['th'+i];
-  for (let i = 1; i <= 3; i++) document.getElementById('fe-c'+i).innerText = translations[lang]['fe'+i];
-  for (let i = 1; i <= 10; i++) document.getElementById('gu-c'+i).innerText = translations[lang]['gu'+i];
-  for (let i = 1; i <= 10; i++) document.getElementById('gd-c'+i).innerText = translations[lang]['gd'+i];
-  for (let i = 1; i <= 8; i++) document.getElementById('gv-c'+i).innerText = translations[lang]['gv'+i];
-  for (let i = 1; i <= 6; i++) document.getElementById('aas-c'+i).innerText = translations[lang]['aas'+i];
-  for (let i = 1; i <= 3; i++) document.getElementById('gm-c'+i).innerText = translations[lang]['gm'+i];
-  for (let i = 1; i <= 8; i++) document.getElementById('sl-c'+i).innerText = translations[lang]['sl'+i];
-  for (let i = 1; i <= 9; i++) document.getElementById('eb-c'+i).innerText = translations[lang]['eb'+i];
-  for (let i = 1; i <= 8; i++) document.getElementById('sf-c'+i).innerText = translations[lang]['sf'+i];
-  document.querySelectorAll('.lang-link').forEach(l => l.classList.remove('active'));
-  event.target.classList.add('active');
+  list.scrollTop = 0;
 }
+function drawDownload(){
+  const t = finderText, button = make(DOWNLOAD_URL ? 'a' : 'span', 'download-btn' + (DOWNLOAD_URL ? '' : ' soon'), DOWNLOAD_URL ? t.download : t.soonBtn);
+  if (DOWNLOAD_URL) {
+    button.href = DOWNLOAD_URL;
+    // Google Analytics: Raporty > Zaangażowanie > Zdarzenia > trainlab_download
+    button.addEventListener('click', () => gtag('event', 'trainlab_download'));
+  }
+  document.getElementById('download').replaceChildren(button, make('span', 'app-note', t.note));
+}
+document.getElementById('game-search').addEventListener('input', drawGames);
+document.querySelectorAll('.filter').forEach(b => b.addEventListener('click', () => { finderFilter = b.dataset.filter; drawGames(); }));
+drawDownload();
+drawGames();
 // Panele itch.io: tylko te na ekranie (i tuż obok), po jednym. Wiele naraz itch.io odrzuca (429 Too Many Requests).
 (function(){
   const waiting = new Set(document.querySelectorAll('iframe[data-src]'));
