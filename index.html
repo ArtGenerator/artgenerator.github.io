@@ -78,7 +78,8 @@ a.download-btn:hover{background:#e00000}
 .game-name{flex:1;min-width:0}
 .game-name b{display:block;color:#fff;font-weight:600;line-height:1.3}
 .game-name span{font-size:.8em;color:#999}
-.game-stores{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.game-stores{display:flex;gap:6px;flex:none}
+.game-stores .tag.off{visibility:hidden}
 .game-list li.open{cursor:pointer}
 .link{background:none;border:0;padding:0;font:inherit;font-weight:600;color:#fff;text-align:left;cursor:pointer;line-height:1.3}
 .link:hover{text-decoration:underline}
@@ -241,6 +242,8 @@ const games = (window.GAMES || []).map(g => {
   // także skrót z pierwszych liter („fsw”) i pisownia bez odstępów
   return { ...g, find: ' ' + words + ' ' + words.replace(/ /g, '') + ' ' + words.split(' ').map(w => w[0]).join('') + ' ' + plain(g.dev) };
 });
+// każdy sklep ma w liście stałą kolumnę, Steam ostatni – tak samo jak w aplikacji
+const storeColumns = ['EA', 'Retail', 'Epic', 'GOG', 'Steam'].filter(s => games.some(g => g.stores.includes(s)));
 function drawGames(){
   const t = finderText, query = plain(document.getElementById('game-search').value).split(' ').filter(Boolean);
   const hits = games.filter(g => query.every(w => g.find.includes(' ' + w) || (w.length > 2 && g.find.includes(w))));
@@ -260,7 +263,7 @@ function drawGames(){
     let title = make('b', '', g.title);
     if (g.id) { title = make('button', 'link', g.title); title.type = 'button'; title.setAttribute('aria-haspopup', 'dialog'); row.className = 'open'; row.onclick = () => openGame(g); }
     name.append(title, make('span', '', g.year));
-    stores.append(...g.stores.map(s => make('span', 'tag', s)));
+    stores.append(...storeColumns.map(s => { const has = g.stores.includes(s), tag = make('span', has ? 'tag' : 'tag off', s); if (!has) tag.setAttribute('aria-hidden', 'true'); return tag; }));
     row.append(thumb, name, stores, make('span', 'status ' + g.status, t[g.status]));
     return row;
   }));
