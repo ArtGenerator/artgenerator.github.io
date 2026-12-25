@@ -176,8 +176,10 @@ button:focus-visible,a:focus-visible,.game-list:focus-visible{outline:2px solid 
     </div>
     <ul class="game-list" id="game-list" tabindex="0" aria-live="polite"></ul>
   </div>
-  <p class="section-title">Latest changes</p>
-  <ul class="news" id="news"></ul>
+  <section id="news-box" hidden>
+    <p class="section-title">Latest changes</p>
+    <ul class="news" id="news"></ul>
+  </section>
   <div class="info-grid">
     <div class="info-box">
       <div class="icon">
@@ -317,7 +319,8 @@ dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close();
 function openFromAddress(){ const g = games.find(g => g.id && g.id === location.hash.slice(1)); if (g) openGame(g); }
 addEventListener('hashchange', openFromAddress);
 openFromAddress();
-// ---------- ostatnie zmiany ----------
+// ---------- ostatnie zmiany: widoczne dopiero, gdy TrainLab można pobrać (DOWNLOAD_URL) ----------
+document.getElementById('news-box').hidden = !(DOWNLOAD_URL && (window.NEWS || []).length);
 document.getElementById('news').replaceChildren(...(window.NEWS || []).map(n => {
   const row = make('li'), time = make('time', '', new Date(n.date + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })), text = make('div', 'news-text');
   const g = games.find(g => g.id && g.id === n.id); time.dateTime = n.date;
