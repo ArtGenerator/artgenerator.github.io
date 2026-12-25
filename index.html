@@ -63,6 +63,8 @@ footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.8e
 .download-btn{display:inline-block;background:#cc0000;color:#fff;border:1px solid #cc0000;border-radius:4px;padding:13px 26px;font-weight:700;font-size:.95em;letter-spacing:1px;text-transform:uppercase;text-decoration:none;white-space:nowrap}
 a.download-btn:hover{background:#e00000}
 .download-btn.soon{background:#1a0000;color:#eab308;border-color:#3a0000}
+.app-side:target .download-btn.soon{border-color:#eab308}
+.app-side{scroll-margin-top:120px}
 .app-note{font-size:.8em;color:#999;white-space:nowrap}
 .finder{margin-bottom:50px}
 .finder-bar{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
@@ -155,7 +157,7 @@ button:focus-visible,a:focus-visible,.game-list:focus-visible{outline:2px solid 
   <p id="header-desc">Dedicated trainers for PC games</p>
 </header>
 <nav class="nav-line">
-  <a href="https://github.com/ArtGenerator">GitHub</a>
+  <a href="#download" id="menu-download">Download</a>
   <a href="https://discord.gg/FEPfVj3vsk">Discord</a>
 </nav>
 <main>
@@ -308,6 +310,10 @@ function drawDownload(){
     // Google Analytics: Raporty > Zaangażowanie > Zdarzenia > trainlab_download
     button.addEventListener('click', () => gtag('event', 'trainlab_download'));
   }
+  // DOWNLOAD w menu: przed premierą prowadzi do ramki „Coming soon”, potem prosto do pliku
+  const menu = document.getElementById('menu-download');
+  if (DOWNLOAD_URL) { menu.href = DOWNLOAD_URL; menu.addEventListener('click', () => gtag('event', 'trainlab_download')); }
+  else menu.title = t.soonBtn;
   document.getElementById('download').replaceChildren(button, make('span', 'app-note', t.note));
 }
 document.getElementById('game-search').addEventListener('input', drawGames);
