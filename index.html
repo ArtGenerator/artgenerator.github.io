@@ -1,21 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-HLJC9RDPK7"></script>
-<script>
-  // podgląd na własnym komputerze nie liczy się do statystyk
-  if (location.hostname === 'localhost') window['ga-disable-G-HLJC9RDPK7'] = true;
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-HLJC9RDPK7');
-</script>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TrainLab | Game Trainers for PC</title>
+<meta name="description" content="TrainLab is a Windows application with trainers for single-player PC games. Search the list of supported games and see the cheats available for each one.">
+<link rel="canonical" href="https://artgenerator.github.io/">
+<link rel="icon" type="image/png" sizes="64x64" href="icon.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TrainLab">
+<meta property="og:title" content="TrainLab | Game Trainers for PC">
+<meta property="og:description" content="One Windows application with trainers for single-player PC games. See the supported games and their cheats.">
+<meta property="og:url" content="https://artgenerator.github.io/">
+<meta property="og:image" content="https://artgenerator.github.io/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+// Google Analytics ładuje się dopiero po zgodzie; podgląd na własnym komputerze nigdy się nie liczy.
+const GA_ID = 'G-HLJC9RDPK7';
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+function statsAnswer(){ try { return localStorage.getItem('stats'); } catch (e) { return null; } }
+function startStats(){
+  if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+  window['ga-disable-' + GA_ID] = false;
+  if (document.getElementById('ga')) return;
+  const s = document.createElement('script'); s.id = 'ga'; s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  document.head.append(s); gtag('js', new Date()); gtag('config', GA_ID);
+}
+if (statsAnswer() === 'yes') startStats();
+</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Segoe UI',Arial,sans-serif;background:#0a0a0a;color:#e0e0e0}
@@ -29,17 +46,6 @@ header p{margin-top:8px;color:#888;font-size:.9em;letter-spacing:1px;text-transf
 .nav-line a:hover{color:#cc0000}
 main{max-width:900px;margin:40px auto;padding:0 20px}
 .section-title{font-size:.75em;letter-spacing:3px;text-transform:uppercase;color:#cc0000;margin-bottom:15px;border-bottom:1px solid #1f1f1f;padding-bottom:8px}
-.notice{background:#111;border:1px solid #1f1f1f;border-left:3px solid #cc0000;border-radius:4px;padding:18px 22px;margin-bottom:40px;display:flex;flex-direction:column;gap:10px;font-size:.9em;line-height:1.55;color:#ccc}
-.project-list{display:flex;flex-direction:column;gap:16px;margin-bottom:50px}
-.project-item{background:#111;border:1px solid #1f1f1f;border-left:3px solid #8b0000;padding:16px 20px;border-radius:4px;display:flex;flex-direction:column;align-items:center;gap:10px}
-.project-item:hover{border-left-color:#cc0000;background:#161616}
-.cheat-row{display:flex;align-items:center;justify-content:center;gap:10px}
-.cheat-label{font-size:.8em;font-weight:700;color:#22c55e;letter-spacing:1px;text-transform:uppercase}
-.cheat-btn{background:none;border:1px solid #22c55e;color:#22c55e;border-radius:3px;font-size:.75em;padding:4px 12px;cursor:pointer;text-transform:uppercase;letter-spacing:1px;transition:background .2s}
-.cheat-btn:hover{background:#22c55e;color:#000}
-.itch-widget iframe{border-radius:3px;max-width:100%}
-.project-tags{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
-.tag{font-size:.7em;padding:2px 8px;background:#1a0000;color:#cc0000;border:1px solid #3a0000;border-radius:2px;text-transform:uppercase}
 .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:50px}
 .info-box{background:#111;border:1px solid #1f1f1f;padding:18px;border-radius:4px;text-align:center}
 .info-box h4{font-size:.7em;letter-spacing:2px;text-transform:uppercase;color:#cc0000;margin-bottom:6px}
@@ -47,17 +53,7 @@ main{max-width:900px;margin:40px auto;padding:0 20px}
 .icon{font-size:22px;margin-bottom:8px;display:flex;justify-content:center;align-items:center;height:26px}
 .info-box a{color:#ccc}
 .info-box a:hover{color:#fff}
-footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.75em;color:#444}
-.cheat-popup{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#111;border:1px solid #22c55e;border-radius:6px;padding:22px 28px 36px;z-index:999;min-width:320px;max-width:calc(100vw - 16px);overflow-x:auto;box-shadow:0 0 30px rgba(34,197,94,.25)}
-.cheat-popup.active{display:block}
-.cheat-popup h3{font-size:.75em;letter-spacing:2px;text-transform:uppercase;color:#22c55e;margin-bottom:14px;text-align:center}
-.cheat-popup ul{list-style:none;display:flex;flex-direction:column;gap:8px}
-.cheat-popup ul li{font-size:.82em;color:#ccc;white-space:nowrap}
-.cheat-popup ul li strong{color:#fff}
-.cheat-close{position:absolute;bottom:10px;right:12px;font-size:.85em;color:#cc0000;cursor:pointer;line-height:1}
-.cheat-close:hover{color:#ff4444}
-.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:998}
-.overlay.active{display:block}
+footer{text-align:center;padding:25px;border-top:1px solid #1a1a1a;font-size:.8em;color:#8a8a8a}
 .app-panel{background:#111;border:1px solid #1f1f1f;border-left:3px solid #cc0000;border-radius:4px;padding:22px;margin-bottom:40px;display:flex;align-items:center;gap:28px}
 .app-text{flex:1;display:flex;flex-direction:column;gap:8px;font-size:.95em;line-height:1.55;color:#ccc}
 .app-side{display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -83,6 +79,46 @@ a.download-btn:hover{background:#e00000}
 .game-name b{display:block;color:#fff;font-weight:600;line-height:1.3}
 .game-name span{font-size:.8em;color:#999}
 .game-stores{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.game-list li.open{cursor:pointer}
+.link{background:none;border:0;padding:0;font:inherit;font-weight:600;color:#fff;text-align:left;cursor:pointer;line-height:1.3}
+.link:hover{text-decoration:underline}
+.game-name .link{display:block}
+button:focus-visible,a:focus-visible,.game-list:focus-visible{outline:2px solid #ff4444;outline-offset:2px}
+.tag{font-size:.7em;padding:2px 8px;background:#1a0000;color:#ff4444;border:1px solid #3a0000;border-radius:2px;text-transform:uppercase}
+.game{margin:auto;width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);background:#111;color:#ccc;border:1px solid #3a0000;border-radius:6px;overflow-y:auto;scrollbar-color:#3a0000 #111}
+.game::backdrop{background:rgba(0,0,0,.75)}
+.game-box{padding:24px;position:relative;line-height:1.6}
+.game-close{position:absolute;top:12px;right:12px;width:36px;height:36px;background:none;border:0;color:#ccc;font-size:1.1em;cursor:pointer}
+.game-close:hover{color:#fff}
+.game-head{display:flex;gap:24px;margin-bottom:18px}
+.game-cover{width:180px;height:257px;object-fit:cover;border-radius:4px;flex:none}
+.game-info{flex:1;min-width:0}
+.game h2{color:#fff;font-size:1.4em;line-height:1.25;margin:0 36px 14px 0}
+.game dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:.9em}
+.game dt{color:#999}
+.game dd{color:#e0e0e0;overflow-wrap:anywhere}
+.game-desc{margin-bottom:12px;font-size:.95em}
+.game h3{color:#fff;font-size:1em;margin:20px 0 8px}
+.game-cheats{list-style:none;border-top:1px solid #1f1f1f}
+.game-cheats li{display:grid;grid-template-columns:170px 1fr;gap:14px;padding:8px 0;border-bottom:1px solid #1f1f1f;font-size:.92em}
+.game-cheats b{color:#fff;font-weight:600}
+.game-net{margin-top:16px;font-size:.88em;color:#999}
+.news{list-style:none;margin-bottom:50px;border:1px solid #1f1f1f;border-radius:4px;background:#0d0d0d}
+.news li{display:grid;grid-template-columns:150px 130px 1fr;gap:14px;align-items:baseline;padding:12px 16px;border-bottom:1px solid #1a1a1a}
+.news li:last-child{border-bottom:0}
+.news time{font-size:.85em;color:#999}
+.news-kind{font-size:.75em;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#22c55e}
+.news-kind.removed{color:#999}
+.news-kind.planned{color:#eab308}
+.news-text b{color:#fff;font-weight:600}
+.news-text span{display:block;font-size:.85em;color:#aaa}
+.consent{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;width:min(720px,calc(100vw - 24px));background:#161616;border:1px solid #3a3a3a;border-radius:6px;padding:16px 20px;display:flex;align-items:center;gap:20px;font-size:.88em;line-height:1.5;color:#ddd;box-shadow:0 8px 30px #000}
+.consent[hidden]{display:none}
+.consent div{display:flex;gap:10px;flex:none}
+.consent button{min-width:96px;height:40px;background:#111;color:#fff;border:1px solid #777;border-radius:4px;font:inherit;font-weight:600;cursor:pointer}
+.consent button:hover{border-color:#fff}
+.foot-link{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.foot-link:hover{color:#fff}
 .status{font-size:.75em;font-weight:700;letter-spacing:1px;text-transform:uppercase;width:112px;text-align:right;flex:none}
 .status.ready{color:#22c55e}
 .status.soon{color:#eab308}
@@ -97,6 +133,15 @@ a.download-btn:hover{background:#e00000}
 .finder-bar{gap:8px}
 .filter{flex:1 1 auto;padding:0 8px;letter-spacing:0;white-space:nowrap}
 .info-grid{grid-template-columns:1fr}
+.game-box{padding:18px}
+.game-head{gap:14px}
+.game-cover{width:104px;height:149px}
+.game dl{gap:4px 12px;font-size:.84em}
+.game-cheats li{grid-template-columns:1fr;gap:2px}
+.news li{grid-template-columns:1fr auto;gap:4px 12px}
+.news-text{grid-column:1/-1}
+.consent{flex-direction:column;align-items:stretch;gap:12px}
+.consent button{flex:1}
 }
 </style>
 </head>
@@ -107,7 +152,6 @@ a.download-btn:hover{background:#e00000}
 </header>
 <nav class="nav-line">
   <a href="https://github.com/ArtGenerator">GitHub</a>
-  <a href="https://artgenerator.itch.io">Itch.io</a>
   <a href="https://discord.gg/FEPfVj3vsk">Discord</a>
 </nav>
 <main>
@@ -131,668 +175,8 @@ a.download-btn:hover{background:#e00000}
     </div>
     <ul class="game-list" id="game-list" tabindex="0" aria-live="polite"></ul>
   </div>
-  <p class="section-title" id="sec-notice">Notice</p>
-  <div class="notice">
-    <p id="notice-1">Please note: as of 20 December 2026, no further trainers will be published on itch.io. All existing trainers will remain available there, and paid trainers will continue to receive support until 31 March 2027.</p>
-    <p id="notice-2">Licence keys will remain active after that date, and paid trainers will be available until the pool of keys runs out.</p>
-    <p id="notice-3">Thank you to everyone who has downloaded our trainers. We hope they have made your gaming experience easier.</p>
-    <p id="notice-4">We wish all players a Merry Christmas and all the best for the New Year.</p>
-  </div>
-  <p class="section-title" id="sec-trainers">Available Trainers</p>
-  <div class="project-list">
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-1">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('rip')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/4514383?border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/rip-trilogy-trainer">RIP Trilogy Trainer by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">RIP Trilogy</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-2">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('hexus')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/4531600?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/hexus-trainer">Hexus Trainer by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Hexus</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-3">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('aiinv')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5423637?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/ai-invasion">AI Invasion Trainer by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">AI Invasion</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-4">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('squishy')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5432774?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/squishy-the-suicidal-pig-trainer">Squishy The Suicidal Pig Trainer by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Squishy the Suicidal Pig</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-5">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('gorky')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5446804?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/gorky-17-trainer">Gorky 17 Trainer by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Gorky 17</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-6">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('geneforge1')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5463204?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/geneforge-1-trainer">Geneforge 1 Trainer by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Geneforge 1</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-7">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('hexen2')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5469940?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/hexen-2-trainer">Hexen II Trainer by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Hexen II</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-8">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('enclave')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5477094?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/enclave-trainer">Enclave Trainer by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Enclave</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-9">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('ecohole')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5479831?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/eco-hole-trainer">Eco Hole Trainer by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Eco Hole</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-10">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('heretical')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5488975?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/heretical-trainer">Heretical Trainer by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Heretical</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-11">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('aisc')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5520431?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/ai-space-corps-trainer">AI Space Corps by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">AI Space Corps</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-12">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('asseries')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5529912?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/alien-shooter-series-trainer">Alien Shooter Series by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Alien Shooter Series</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-13">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('avp')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5534998?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/alien-vs-predator-classic-2000-trainer">Aliens versus Predator Classic 2000 by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Aliens versus Predator Classic 2000</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-14">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('anomaly')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5536443?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/anomaly-warzone-trainer">Anomaly Warzone by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Anomaly Warzone Earth</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-15">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('punisher')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5537847?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/the-punisher-trainer">The Punisher by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Windows x64</span>
-        <span class="tag">The Punisher</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-16">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('ww2')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5538670?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/world-war-ii-sniper-call-to-victory-trainer">World War II Sniper: Call to Victory by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Windows x64</span>
-        <span class="tag">World War II Sniper: Call to Victory</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-17">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('vampire')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5556826?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/vampire-hunters-trainer">Vampire Hunters by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Windows x64</span>
-        <span class="tag">Vampire Hunters</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-18">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('novastrike')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5557634?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/starship-nova-strike-trainer">Starship Nova Strike by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Starship Nova Strike</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-19">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('takedown')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5565465?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/takedown-red-sabre-trainer">Takedown Red Sabre by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Takedown: Red Sabre</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-20">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('survivor')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5574292?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/survivor-squad-gauntlets-trainer">Survivor Squad by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Survivor Squad</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-21">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('grotesque')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5583214?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/grotesque-tactics-series-trainer">Grotesque Tactics Series by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Grotesque Tactics Series</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-22">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('ghostrecon')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5584303?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/tom-clancys-ghost-recon-trainer">Tom Clancy's Ghost Recon by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Tom Clancy's Ghost Recon</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-23">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('platypus')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5591729?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/platypus-trainer">Platypus Series by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Platypus Series</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-24">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('uncrowded')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5597159?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/uncrowded-trainer">Uncrowded by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Windows x64</span>
-        <span class="tag">Uncrowded</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-25">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('postmaster')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5597654?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/post-master-trainer">Post Master by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Post Master</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-26">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('forbidden')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5598285?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/forbidden-planet-trainer">Forbidden Planet by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Forbidden Planet</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-28">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('graxia')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5598964?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/guardians-of-graxia-trainer">Guardians of Graxia by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Guardians of Graxia</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-29">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('xmen')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5602817?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/x-men-trainer">X-Men The Official Game by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Windows x64</span>
-        <span class="tag">X-Men The Official Game</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-27">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('freedomforce')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5603509?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/freedom-force-trainer">Freedom Force by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Freedom Force</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-30">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('fate')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5610324?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/fate-trainer">Fate by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">FATE</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-31">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('fsw')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5611264?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/full-spectrum-warrior-trainer">Full Spectrum Warrior by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Full Spectrum Warrior</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-32">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('fsw2')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5612199?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/full-spectrum-warrior-ten-hammers-trainer">Full Spectrum Warrior Ten Hammers by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Full Spectrum Warrior Ten Hammers</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-33">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('4elements')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5616204?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/4-elements-trainer">4 Elements by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">4 Elements</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-34">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('guacamelee')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5622681?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/guacamelee-trainer">Guacamelee! by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Guacamelee! Super Turbo Championship Edition</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-35">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('greed')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5623752?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/greed-black-border-trainer">Greed: Black Border by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Greed: Black Border</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-36">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('victoria')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5639207?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/guardians-of-victoria-trainer">Guardians of Victoria by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Guardians of Victoria</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-37">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('actionalien')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5639369?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/action-alien-series-trainer">Action Alien Series by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Action Alien Series</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-38">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('grimind')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5650260?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/grimind-trainer">Grimind by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Grimind</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-39">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('legion')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5650668?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/7th-legion-trainer">7th Legion by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">7th Legion</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-40">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('8bitboy')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5651643?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/8bitboy-trainer">8BitBoy by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Steam</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">8BitBoy</span>
-      </div>
-    </div>
-    <div class="project-item">
-      <div class="cheat-row">
-        <span class="cheat-label" id="lbl-cheats-41">Cheats</span>
-        <button class="cheat-btn btn-view" onclick="openPopup('sunderfolk')">ⓘ View</button>
-      </div>
-      <div class="itch-widget">
-        <iframe frameborder="0" data-src="https://itch.io/embed/5663000?linkback=true&border_width=2&bg_color=1a0000&fg_color=f5e6c8&link_color=cc0000&border_color=8b0000" width="554" height="169">
-          <a href="https://artgenerator.itch.io/sunderfolk-trainer">Sunderfolk by ArtGenerator</a>
-        </iframe>
-      </div>
-      <div class="project-tags">
-        <span class="tag">Epic Games Store</span>
-        <span class="tag">Windows x64</span>
-        <span class="tag">Sunderfolk</span>
-      </div>
-    </div>
-  </div>
-  <p class="section-title" id="sec-reqs">Requirements</p>
+  <p class="section-title">Latest changes</p>
+  <ul class="news" id="news"></ul>
   <div class="info-grid">
     <div class="info-box">
       <div class="icon">
@@ -803,7 +187,7 @@ a.download-btn:hover{background:#e00000}
         </svg>
       </div>
       <h4 id="box-platform">Platform</h4>
-      <p>Steam · Epic · Retail</p>
+      <p>Steam · GOG · Epic · EA · Retail</p>
     </div>
     <div class="info-box">
       <div class="icon">
@@ -830,516 +214,15 @@ a.download-btn:hover{background:#e00000}
   </div>
 </main>
 <footer>
-  <p>TrainLab © 2026  ·  <span id="footer-rights">All rights reserved</span></p>
+  <p>TrainLab © 2026  ·  <span id="footer-rights">All rights reserved</span>  ·  <button type="button" class="foot-link" id="stats-again">Statistics settings</button></p>
 </footer>
-<div class="overlay" id="overlay" onclick="closePopup()"></div>
-<div class="cheat-popup" id="popup-rip">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Skills</strong> — <span id="rip-c1">skills increased to the maximum level</span></li>
-    <li><strong>Reload</strong> — <span id="rip-c2">faster reloading</span></li>
-    <li><strong>Damage</strong> — <span id="rip-c3">higher damage</span></li>
-    <li><strong>Multishot</strong> — <span id="rip-c4">more bullets with every shot</span></li>
-    <li><strong>Rate of Fire</strong> — <span id="rip-c5">faster shooting</span></li>
-    <li><strong>Invincibility</strong> — <span id="rip-c6">no damage taken</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-hexus">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Freeze Gold Coins</strong> — <span id="hex-c1">freezes the amount of gold coins</span></li>
-    <li><strong>Freeze Silver Coins</strong> — <span id="hex-c2">freezes the amount of silver coins</span></li>
-    <li><strong>Add Gold/Silver Coins</strong> — <span id="hex-c3">adds up to a max value of 5,000 each</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-aiinv">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Ammo</strong> — <span id="ai-c1">unlimited ammo and no reloading</span></li>
-    <li><strong>Recoil</strong> — <span id="ai-c2">no recoil, bullets fly in a straight line</span></li>
-    <li><strong>Damage</strong> — <span id="ai-c3">weapon damage increased</span></li>
-    <li><strong>Overheating</strong> — <span id="ai-c6">weapons never overheat</span></li>
-    <li><strong>Rate of Fire</strong> — <span id="ai-c4">faster fire and more projectiles</span></li>
-    <li><strong>Invincibility</strong> — <span id="ai-c5">the entire team takes no damage</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-squishy">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Apples</strong> — <span id="sq-c1">one apple counts as all apples in the level</span></li>
-    <li><strong>Suicide</strong> — <span id="sq-c2">instant death, the level counts as completed</span></li>
-    <li><strong>Super Jump</strong> — <span id="sq-c3">jumps about two and a half times higher</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-gorky">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Ammo</strong> — <span id="gk-c1">unlimited ammo and throwable items (throwing knives, grenades)</span></li>
-    <li><strong>Damage</strong> — <span id="gk-c2">the team's weapons deal much higher damage</span></li>
-    <li><strong>Experience</strong> — <span id="gk-c3">the team gains experience much faster</span></li>
-    <li><strong>Move Range</strong> — <span id="gk-c4">characters move much farther in a single turn</span></li>
-    <li><strong>Weapon Level</strong> — <span id="gk-c6">all weapons work at the maximum level</span></li>
-    <li><strong>Invincibility</strong> — <span id="gk-c5">the team takes no damage</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-geneforge1">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Weight</strong> — <span id="gf-c2">unlimited carrying capacity</span></li>
-    <li><strong>Damage</strong> — <span id="gf-c5">an enemy is killed by a single attack</span></li>
-    <li><strong>Currency</strong> — <span id="gf-c1">adds up to 10,000 coins</span></li>
-    <li><strong>Experience</strong> — <span id="gf-c3">the character gains experience much faster</span></li>
-    <li><strong>Resistance</strong> — <span id="gf-c4">100% resistance to fire, poison and other elements</span></li>
-    <li><strong>Skill Points</strong> — <span id="gf-c6">adds up to 500 skill points to spend</span></li>
-    <li><strong>Unlimited AP</strong> — <span id="gf-c8">action points do not decrease during combat</span></li>
-    <li><strong>Invincibility</strong> — <span id="gf-c7">the character is completely immune to attacks</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-hexen2">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Damage</strong> — <span id="hx-c2">an enemy unit is killed by a single attack</span></li>
-    <li><strong>Experience</strong> — <span id="hx-c1">the character gains experience much faster</span></li>
-    <li><strong>Super Jump</strong> — <span id="hx-c4">a significantly increased character jump height</span></li>
-    <li><strong>Attack Speed</strong> — <span id="hx-c3">increased combat speed with weapons or magic</span></li>
-    <li><strong>Invincibility</strong> — <span id="hx-c5">no damage taken</span></li>
-    <li><strong>Unlimited Mana</strong> — <span id="hx-c6">never run out of mana for spells</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-enclave">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Damage</strong> — <span id="en-c2">an enemy is killed by a single attack</span></li>
-    <li><strong>Currency</strong> — <span id="en-c1">coins are topped up to the amount required on the level</span></li>
-    <li><strong>Shopping</strong> — <span id="en-c4">equipment bought before a mission costs no gold</span></li>
-    <li><strong>No Reload</strong> — <span id="en-c3">the bow and crossbow are always loaded and never run out of ammo</span></li>
-    <li><strong>Attack Speed</strong> — <span id="en-c5">much faster attacks with bows, crossbows and melee weapons</span></li>
-    <li><strong>Invincibility</strong> — <span id="en-c6">the character and escorted allies take no damage</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-ecohole">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Fire</strong> — <span id="ec-c1">the campfire never goes out</span></li>
-    <li><strong>Light</strong> — <span id="ec-c2">the flashlight and torches never run out</span></li>
-    <li><strong>Inventory</strong> — <span id="ec-c3">character inventory expanded by 10</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-heretical">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Stats</strong> — <span id="hr-c1">character stats increased to 999</span></li>
-    <li><strong>Currency</strong> — <span id="hr-c2">gold never drops below your current balance</span></li>
-    <li><strong>Cooldown</strong> — <span id="hr-c3">no cooldown for special abilities</span></li>
-    <li><strong>Experience</strong> — <span id="hr-c4">faster experience gain</span></li>
-    <li><strong>Stray Stars</strong> — <span id="hr-c7">tops up Stray Stars by 20</span></li>
-    <li><strong>Invincibility</strong> — <span id="hr-c5">no damage taken</span></li>
-    <li><strong>Attack Speed</strong> — <span id="hr-c6">faster weapon attacks and spellcasting</span></li>
-    <li><strong>Remove Stars</strong> — <span id="hr-c8">removes all Stray Stars</span></li>
-    <li><strong>Luminous Frags</strong> — <span id="hr-c9">tops up Luminous Frags by 20</span></li>
-    <li><strong>Remove Burdens</strong> — <span id="hr-c12">removes all Devotee's Burdens</span></li>
-    <li><strong>Remove Fragments</strong> — <span id="hr-c10">removes all Luminous Frags</span></li>
-    <li><strong>Devotee's Burdens</strong> — <span id="hr-c11">tops up Devotee's Burdens by 20</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-aisc">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Ammo</strong> — <span id="as-c1">special weapons never run out of ammo</span></li>
-    <li><strong>Speed</strong> — <span id="as-c2">ships move much faster</span></li>
-    <li><strong>Shield</strong> — <span id="as-c3">the deployed shield never runs out</span></li>
-    <li><strong>Damage</strong> — <span id="as-c4">much higher damage with every weapon</span></li>
-    <li><strong>Auto Aim</strong> — <span id="as-c5">shots fly at the nearest enemy unit</span></li>
-    <li><strong>Rate of Fire</strong> — <span id="as-c6">weapons fire much faster</span></li>
-    <li><strong>Invincibility</strong> — <span id="as-c7">no damage taken</span></li>
-    <li><strong>Overheating</strong> — <span id="as-c8">weapons never overheat</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-asseries">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Speed</strong> — <span id="ser-c1">faster character movement</span></li>
-    <li><strong>Ammo</strong> — <span id="ser-c2">adds ammo; Alien Shooter TD: unlimited ammo and no reloading</span></li>
-    <li><strong>Damage</strong> — <span id="ser-c3">higher damage</span></li>
-    <li><strong>Auto Aim</strong> — <span id="ser-c4">automatic target tracking</span></li>
-    <li><strong>Currency</strong> — <span id="ser-c5">adds in-game currency</span></li>
-    <li><strong>Materials</strong> — <span id="ser-c6">adds in-game materials (Alien Shooter TD only)</span></li>
-    <li><strong>Rate of Fire</strong> — <span id="ser-c7">faster shooting</span></li>
-    <li><strong>Skill Points</strong> — <span id="ser-c8">Alien Shooter 2: unlimited attribute points; Alien Shooter TD: adds skill points</span></li>
-    <li><strong>Invincibility</strong> — <span id="ser-c9">no damage taken</span></li>
-    <li><strong>Mission Cash</strong> — <span id="ser-c10">cash never drops below a set amount (Alien Shooter TD only)</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-avp">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Ammo</strong> — <span id="avp-c1">unlimited ammo and no reloading</span></li>
-    <li><strong>Flares</strong> — <span id="avp-c2">no limit on the number of active flares</span></li>
-    <li><strong>Damage</strong> — <span id="avp-c3">higher damage</span></li>
-    <li><strong>Auto Aim</strong> — <span id="avp-c4">automatic target tracking</span></li>
-    <li><strong>Rate of Fire</strong> — <span id="avp-c5">faster shooting</span></li>
-    <li><strong>Invincibility</strong> — <span id="avp-c6">no damage taken</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-anomaly">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Repair</strong> — <span id="anm-c1">unlimited use of the Repair ability</span></li>
-    <li><strong>Damage</strong> — <span id="anm-c2">higher damage</span></li>
-    <li><strong>Currency</strong> — <span id="anm-c3">adds in-game currency</span></li>
-    <li><strong>Rate of Fire</strong> — <span id="anm-c4">faster shooting</span></li>
-    <li><strong>Invincibility</strong> — <span id="anm-c5">no damage taken</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-punisher">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Ammo</strong> — <span id="pun-c1">unlimited ammo and no reloading</span></li>
-    <li><strong>Recoil</strong> — <span id="pun-c2">no weapon recoil</span></li>
-    <li><strong>Damage</strong> — <span id="pun-c3">higher damage</span></li>
-    <li><strong>Rate of Fire</strong> — <span id="pun-c4">faster shooting</span></li>
-    <li><strong>Invincibility</strong> — <span id="pun-c5">no damage taken</span></li>
-    <li><strong>Interrogation</strong> — <span id="pun-c6">easier interrogations</span></li>
-    <li><strong>Upgrade Points</strong> — <span id="pun-c7">adds upgrade points</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-ww2">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Speed</strong> — <span id="ws-c1">faster character movement</span></li>
-    <li><strong>Scope</strong> — <span id="ws-c2">no scope sway</span></li>
-    <li><strong>Ammo</strong> — <span id="ws-c3">unlimited ammo and no reloading</span></li>
-    <li><strong>Damage</strong> — <span id="ws-c4">higher damage</span></li>
-    <li><strong>Rate of Fire</strong> — <span id="ws-c5">faster shooting</span></li>
-    <li><strong>Invincibility</strong> — <span id="ws-c6">no damage taken</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-vampire">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Items</strong> — <span id="vh-c1">syringes and runes are not used up</span></li>
-    <li><strong>Money</strong> — <span id="vh-c2">money never drops below your current amount</span></li>
-    <li><strong>Damage</strong> — <span id="vh-c3">higher damage</span></li>
-    <li><strong>Experience</strong> — <span id="vh-c4">faster experience gain</span></li>
-    <li><strong>Stimulants</strong> — <span id="vh-c5">unlimited duration of stimulants</span></li>
-    <li><strong>Skill Points</strong> — <span id="vh-c6">adds skill points</span></li>
-    <li><strong>Invincibility</strong> — <span id="vh-c7">no damage taken</span></li>
-    <li><strong>Attack Speed</strong> — <span id="vh-c8">faster spellcasting</span></li>
-    <li><strong>Remove Effects</strong> — <span id="vh-c9">removes all active stimulant effects</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-novastrike">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Shield</strong> — <span id="ns-c1">shield never decreases</span></li>
-    <li><strong>Damage</strong> — <span id="ns-c2">higher damage</span></li>
-    <li><strong>Rate of Fire</strong> — <span id="ns-c3">faster shooting</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-takedown">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Ammo</strong> — <span id="td-c1">unlimited ammo and no reloading</span></li>
-    <li><strong>Recoil</strong> — <span id="td-c2">no weapon recoil</span></li>
-    <li><strong>Auto Aim</strong> — <span id="td-c3">automatic target tracking</span></li>
-    <li><strong>Rate of Fire</strong> — <span id="td-c4">faster shooting</span></li>
-    <li><strong>Invincibility</strong> — <span id="td-c5">no damage taken</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-survivor">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Ammo</strong> — <span id="sv-c1">unlimited ammo and no reloading</span></li>
-    <li><strong>Speed</strong> — <span id="sv-c2">faster character movement</span></li>
-    <li><strong>Skills</strong> — <span id="sv-c3">adds skill points up to the limit of 4 skills (Survivor Squad only)</span></li>
-    <li><strong>Damage</strong> — <span id="sv-c4">higher damage</span></li>
-    <li><strong>Resources</strong> — <span id="sv-c5">resources are not used up (Survivor Squad only)</span></li>
-    <li><strong>Rate of Fire</strong> — <span id="sv-c6">faster shooting</span></li>
-    <li><strong>Invincibility</strong> — <span id="sv-c7">no damage taken</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-grotesque">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Damage</strong> — <span id="gt-c1">higher damage</span></li>
-    <li><strong>Talents</strong> — <span id="gt-c2">adds talent points (Grotesque Tactics 2 only)</span></li>
-    <li><strong>Currency</strong> — <span id="gt-c3">adds in-game currency</span></li>
-    <li><strong>Movement</strong> — <span id="gt-c4">more movement points (Grotesque Tactics 1 only)</span></li>
-    <li><strong>Initiative</strong> — <span id="gt-c5">higher initiative (Grotesque Tactics 2 only)</span></li>
-    <li><strong>Experience</strong> — <span id="gt-c6">faster experience gain</span></li>
-    <li><strong>Invincibility</strong> — <span id="gt-c7">no damage taken</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-ghostrecon">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Speed</strong> — <span id="gr-c1">faster character movement</span></li>
-    <li><strong>Ammo</strong> — <span id="gr-c2">unlimited ammo and no reloading</span></li>
-    <li><strong>Recoil</strong> — <span id="gr-c3">no weapon recoil</span></li>
-    <li><strong>Auto Aim</strong> — <span id="gr-c4">automatic target tracking</span></li>
-    <li><strong>Invincibility</strong> — <span id="gr-c5">no damage taken</span></li>
-    <li><strong>Combat Points</strong> — <span id="gr-c6">adds combat points</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-platypus">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Stars</strong> — <span id="pt-c1">star weapon bonus with unlimited duration</span></li>
-    <li><strong>Damage</strong> — <span id="pt-c2">higher damage</span></li>
-    <li><strong>Rate of Fire</strong> — <span id="pt-c3">faster shooting</span></li>
-    <li><strong>Invincibility</strong> — <span id="pt-c4">no damage taken</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-uncrowded">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Ammo</strong> — <span id="uc-c1">unlimited ammo</span></li>
-    <li><strong>Speed</strong> — <span id="uc-c2">faster character movement</span></li>
-    <li><strong>Hunger</strong> — <span id="uc-c3">no hunger and thirst</span></li>
-    <li><strong>Damage</strong> — <span id="uc-c4">higher damage</span></li>
-    <li><strong>Crafting</strong> — <span id="uc-c5">instant crafting without resources</span></li>
-    <li><strong>Rate of Fire</strong> — <span id="uc-c6">faster shooting</span></li>
-    <li><strong>Invincibility</strong> — <span id="uc-c7">no damage taken</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-postmaster">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Stars</strong> — <span id="pm-c1">tops up Bonus Stars to 100</span></li>
-    <li><strong>Currency</strong> — <span id="pm-c2">money never drops below your current balance</span></li>
-    <li><strong>Work Time</strong> — <span id="pm-c3">post offices and vehicles work around the clock</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-forbidden">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Fuel</strong> — <span id="fp-c1">unlimited fuel</span></li>
-    <li><strong>Build</strong> — <span id="fp-c2">instant building and upgrades</span></li>
-    <li><strong>Items</strong> — <span id="fp-c3">probes, mines and defence towers are not used up</span></li>
-    <li><strong>Currency</strong> — <span id="fp-c4">adds in-game currency</span></li>
-    <li><strong>Fast Timer</strong> — <span id="fp-c5">faster countdown</span></li>
-    <li><strong>Stop Timer</strong> — <span id="fp-c6">stops the wave countdown and the mission timer</span></li>
-    <li><strong>Invincibility</strong> — <span id="fp-c7">no damage taken</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-graxia">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Mana</strong> — <span id="gx-c1">mana never decreases</span></li>
-    <li><strong>Damage</strong> — <span id="gx-c2">higher damage</span></li>
-    <li><strong>Invincibility</strong> — <span id="gx-c3">no damage taken</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-xmen">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Ability</strong> — <span id="xm-c1">special abilities are always ready</span></li>
-    <li><strong>Damage</strong> — <span id="xm-c2">higher damage</span></li>
-    <li><strong>Costumes</strong> — <span id="xm-c3">unlocks all costumes</span></li>
-    <li><strong>Invincibility</strong> — <span id="xm-c4">no damage taken</span></li>
-    <li><strong>Attack Speed</strong> — <span id="xm-c5">faster weapon attacks</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-freedomforce">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Speed</strong> — <span id="ff-c1">faster character movement</span></li>
-    <li><strong>Heroes</strong> — <span id="ff-c2">unlocks all heroes and their origin stories</span></li>
-    <li><strong>Energy</strong> — <span id="ff-c3">unlimited energy</span></li>
-    <li><strong>Damage</strong> — <span id="ff-c4">higher damage</span></li>
-    <li><strong>Prestige</strong> — <span id="ff-c5">adds Prestige</span></li>
-    <li><strong>Invincibility</strong> — <span id="ff-c6">no damage taken</span></li>
-    <li><strong>Attack Speed</strong> — <span id="ff-c7">faster weapon attacks</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-fate">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Fame</strong> — <span id="ft-c1">adds Fame</span></li>
-    <li><strong>Speed</strong> — <span id="ft-c2">faster character movement</span></li>
-    <li><strong>Mana</strong> — <span id="ft-c3">unlimited mana</span></li>
-    <li><strong>Damage</strong> — <span id="ft-c4">higher damage</span></li>
-    <li><strong>Damage</strong> — <span id="ft-c5">higher damage that pierces resistances</span></li>
-    <li><strong>Currency</strong> — <span id="ft-c6">adds in-game currency</span></li>
-    <li><strong>Summons</strong> — <span id="ft-c7">summoned creatures stay without a time limit</span></li>
-    <li><strong>Experience</strong> — <span id="ft-c8">faster experience gain</span></li>
-    <li><strong>Stat Points</strong> — <span id="ft-c9">adds stat points</span></li>
-    <li><strong>Skill Points</strong> — <span id="ft-c10">adds skill points</span></li>
-    <li><strong>Invincibility</strong> — <span id="ft-c11">no damage taken</span></li>
-    <li><strong>Attack Speed</strong> — <span id="ft-c12">faster weapon attacks and spellcasting</span></li>
-    <li><strong>Reset Stat Points</strong> — <span id="ft-c13">removes unspent stat points</span></li>
-    <li><strong>Reset Skill Points</strong> — <span id="ft-c14">removes unspent skill points</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-fsw">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Cover</strong> — <span id="fs-c1">cover is not damaged by enemy fire</span></li>
-    <li><strong>Ammo</strong> — <span id="fs-c2">unlimited ammo</span></li>
-    <li><strong>Accuracy</strong> — <span id="fs-c3">shots always hit the target</span></li>
-    <li><strong>Invincibility</strong> — <span id="fs-c4">no damage taken</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-fsw2">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Ammo</strong> — <span id="th-c1">unlimited ammo</span></li>
-    <li><strong>Accuracy</strong> — <span id="th-c2">shots always hit the target</span></li>
-    <li><strong>Invincibility</strong> — <span id="th-c3">no damage taken</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-4elements">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Hints</strong> — <span id="fe-c1">unlimited hints</span></li>
-    <li><strong>Timer</strong> — <span id="fe-c2">stops the level timer</span></li>
-    <li><strong>Powerup</strong> — <span id="fe-c3">powerups are always charged</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-guacamelee">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Jump</strong> — <span id="gu-c1">higher jumps</span></li>
-    <li><strong>Speed</strong> — <span id="gu-c2">faster movement and attacks</span></li>
-    <li><strong>Moves</strong> — <span id="gu-c3">unlocks all special moves and abilities</span></li>
-    <li><strong>Damage</strong> — <span id="gu-c4">higher damage</span></li>
-    <li><strong>Intenso</strong> — <span id="gu-c5">Intenso is always charged</span></li>
-    <li><strong>Stamina</strong> — <span id="gu-c6">unlimited stamina</span></li>
-    <li><strong>Costumes</strong> — <span id="gu-c7">unlocks all costumes</span></li>
-    <li><strong>Currency</strong> — <span id="gu-c8">adds gold coins</span></li>
-    <li><strong>Currency</strong> — <span id="gu-c9">adds skull coins</span></li>
-    <li><strong>Invincibility</strong> — <span id="gu-c10">no damage taken</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-greed">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Dodge</strong> — <span id="gd-c1">unlimited dodge energy</span></li>
-    <li><strong>Shield</strong> — <span id="gd-c2">shield never decreases</span></li>
-    <li><strong>Skills</strong> — <span id="gd-c3">adds skill points</span></li>
-    <li><strong>Energy</strong> — <span id="gd-c4">unlimited energy</span></li>
-    <li><strong>Damage</strong> — <span id="gd-c5">higher damage, adjustable value</span></li>
-    <li><strong>Currency</strong> — <span id="gd-c6">adds Ikarium</span></li>
-    <li><strong>Experience</strong> — <span id="gd-c7">faster experience gain</span></li>
-    <li><strong>Attributes</strong> — <span id="gd-c8">adds attribute points</span></li>
-    <li><strong>Rate of Fire</strong> — <span id="gd-c9">faster weapon attacks</span></li>
-    <li><strong>Invincibility</strong> — <span id="gd-c10">no damage taken</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-victoria">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Jump</strong> — <span id="gv-c1">higher and longer jumps</span></li>
-    <li><strong>Speed</strong> — <span id="gv-c2">faster character movement</span></li>
-    <li><strong>Cloud</strong> — <span id="gv-c3">stops the Ripper's cloud</span></li>
-    <li><strong>Skills</strong> — <span id="gv-c4">adds skill points</span></li>
-    <li><strong>Shield</strong> — <span id="gv-c5">shield energy never runs out</span></li>
-    <li><strong>Damage</strong> — <span id="gv-c6">higher damage</span></li>
-    <li><strong>Platforms</strong> — <span id="gv-c7">buildings never fall down</span></li>
-    <li><strong>Invincibility</strong> — <span id="gv-c8">no damage taken</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-actionalien">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Ammo</strong> — <span id="aas-c1">unlimited ammo and no reloading</span></li>
-    <li><strong>Speed</strong> — <span id="aas-c2">faster character movement</span></li>
-    <li><strong>Damage</strong> — <span id="aas-c3">higher damage</span></li>
-    <li><strong>Currency</strong> — <span id="aas-c4">unlock perks and upgrades, credits never decrease (Action Alien, Tropical Mayhem)</span></li>
-    <li><strong>Rate of Fire</strong> — <span id="aas-c5">faster weapon attacks</span></li>
-    <li><strong>Invincibility</strong> — <span id="aas-c6">no damage taken</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-grimind">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Jump</strong> — <span id="gm-c1">jump height doubled</span></li>
-    <li><strong>Speed</strong> — <span id="gm-c2">faster character movement</span></li>
-    <li><strong>Invincibility</strong> — <span id="gm-c3">no damage taken</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-legion">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Map</strong> — <span id="sl-c1">reveals the whole map</span></li>
-    <li><strong>Build</strong> — <span id="sl-c2">instant production</span></li>
-    <li><strong>Cards</strong> — <span id="sl-c3">battle cards are not used up</span></li>
-    <li><strong>Power</strong> — <span id="sl-c4">unlimited power</span></li>
-    <li><strong>Damage</strong> — <span id="sl-c5">higher damage</span></li>
-    <li><strong>Currency</strong> — <span id="sl-c6">credits never drop below your current balance</span></li>
-    <li><strong>Rate of Fire</strong> — <span id="sl-c7">faster weapon attacks</span></li>
-    <li><strong>Invincibility</strong> — <span id="sl-c8">no damage taken</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-8bitboy">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Jump</strong> — <span id="eb-c1">jump height doubled</span></li>
-    <li><strong>Lives</strong> — <span id="eb-c2">unlimited lives</span></li>
-    <li><strong>Timer</strong> — <span id="eb-c3">stops the level timer</span></li>
-    <li><strong>Speed</strong> — <span id="eb-c4">faster character movement</span></li>
-    <li><strong>Boost</strong> — <span id="eb-c5">draws a random power-up</span></li>
-    <li><strong>Powerup</strong> — <span id="eb-c6">fire power-up always active</span></li>
-    <li><strong>Platforms</strong> — <span id="eb-c7">crumbling and sinking platforms stay in place</span></li>
-    <li><strong>Rate of Fire</strong> — <span id="eb-c8">faster weapon attacks</span></li>
-    <li><strong>Invincibility</strong> — <span id="eb-c9">no damage taken</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
-</div>
-<div class="cheat-popup" id="popup-sunderfolk">
-  <h3 class="pop-title">Available Cheats</h3>
-  <ul>
-    <li><strong>Talk</strong> — <span id="sf-c1">unlimited conversations in town</span></li>
-    <li><strong>Favors</strong> — <span id="sf-c2">tops up Favors and keeps them when buying</span></li>
-    <li><strong>Rounds</strong> — <span id="sf-c3">the round limit does not count down</span></li>
-    <li><strong>Damage</strong> — <span id="sf-c4">higher damage</span></li>
-    <li><strong>Currency</strong> — <span id="sf-c5">tops up gold and keeps it when buying</span></li>
-    <li><strong>Movement</strong> — <span id="sf-c6">movement range doubled</span></li>
-    <li><strong>Experience</strong> — <span id="sf-c7">faster experience gain</span></li>
-    <li><strong>Invincibility</strong> — <span id="sf-c8">no damage taken</span></li>
-  </ul>
-  <span class="cheat-close" onclick="closePopup()">✕</span>
+<dialog class="game" id="game" aria-labelledby="game-title"></dialog>
+<div class="consent" id="consent" role="region" aria-label="Statistics" hidden>
+  <p>May we use Google Analytics to count visits? It shows us which games and pages are useful. It is switched on, and stores cookies, only if you accept.</p>
+  <div><button type="button" data-stats="no">Decline</button><button type="button" data-stats="yes">Accept</button></div>
 </div>
 <script src="games.js"></script>
+<script src="news.js"></script>
 <script>
 // Aplikacja TrainLab: po wydaniu wpisz adres pliku – przycisk sam zmieni się z „wkrótce” na pobieranie.
 const DOWNLOAD_URL = '';
@@ -1374,7 +257,9 @@ function drawGames(){
     const row = make('li'), name = make('div', 'game-name'), stores = make('div', 'game-stores');
     let thumb = make('span', 'game-thumb');
     if (g.thumb) { thumb = make('img', 'game-thumb'); thumb.loading = 'lazy'; thumb.alt = ''; thumb.src = 'thumbs/' + g.thumb; }
-    name.append(make('b', '', g.title), make('span', '', g.year));
+    let title = make('b', '', g.title);
+    if (g.id) { title = make('button', 'link', g.title); title.type = 'button'; title.setAttribute('aria-haspopup', 'dialog'); row.className = 'open'; row.onclick = () => openGame(g); }
+    name.append(title, make('span', '', g.year));
     stores.append(...g.stores.map(s => make('span', 'tag', s)));
     row.append(thumb, name, stores, make('span', 'status ' + g.status, t[g.status]));
     return row;
@@ -1400,27 +285,56 @@ document.getElementById('game-search').addEventListener('input', drawGames);
 document.querySelectorAll('.filter').forEach(b => b.addEventListener('click', () => { finderFilter = b.dataset.filter; drawGames(); }));
 drawDownload();
 drawGames();
-// Panele itch.io: tylko te na ekranie (i tuż obok), po jednym. Wiele naraz itch.io odrzuca (429 Too Many Requests).
-(function(){
-  const waiting = new Set(document.querySelectorAll('iframe[data-src]'));
-  const timer = setInterval(() => {
-    let next = null, best = innerHeight / 2 + 350;
-    waiting.forEach(f => {
-      const r = f.getBoundingClientRect(), away = Math.abs((r.top + r.bottom) / 2 - innerHeight / 2);
-      if (away < best) { best = away; next = f; }
-    });
-    if (next) { next.src = next.dataset.src; waiting.delete(next); }
-    if (!waiting.size) clearInterval(timer);
-  }, 350);
-})();
-function openPopup(id){
-  document.getElementById('popup-'+id).classList.add('active');
-  document.getElementById('overlay').classList.add('active');
+// ---------- szczegóły gry (adres z #id otwiera je od razu) ----------
+const dialog = document.getElementById('game');
+function openGame(g){
+  const box = make('div', 'game-box'), head = make('div', 'game-head'), info = make('div', 'game-info');
+  const close = make('button', 'game-close', '✕'); close.type = 'button'; close.setAttribute('aria-label', 'Close'); close.onclick = () => dialog.close();
+  const title = make('h2', '', g.title); title.id = 'game-title';
+  info.append(title);
+  const facts = make('dl');
+  [['Year', g.year], ['Genre', g.genre], ['Developer', g.dev], ['Publisher', g.pub], ['Store', g.stores.join(' / ')], ['Version', g.version]].forEach(([n, v]) => { if (v) facts.append(make('dt', '', n), make('dd', '', v)); });
+  info.append(facts);
+  if (g.cover) { const img = make('img', 'game-cover'); img.alt = ''; img.src = 'covers/' + g.cover; head.append(img); }
+  head.append(info); box.append(close, head);
+  (g.desc || '').split(/\n+/).filter(Boolean).forEach(p => box.append(make('p', 'game-desc', p)));
+  if (g.cheats && g.cheats.length) {
+    box.append(make('h3', '', 'Cheats (' + g.cheats.length + ')'));
+    const list = make('ul', 'game-cheats');
+    g.cheats.forEach(([n, d]) => { const row = make('li'); row.append(make('b', '', n), make('span', '', d)); list.append(row); });
+    box.append(list);
+  }
+  if (g.net) box.append(make('p', 'game-net', 'For single-player use only. Cheats are disabled in co-op and multiplayer.'));
+  dialog.replaceChildren(box); dialog.scrollTop = 0;
+  if (!dialog.open) dialog.showModal();
+  if (location.hash !== '#' + g.id) history.replaceState(null, '', '#' + g.id);
 }
-function closePopup(){
-  document.querySelectorAll('.cheat-popup').forEach(p=>p.classList.remove('active'));
-  document.getElementById('overlay').classList.remove('active');
+dialog.addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));
+dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+function openFromAddress(){ const g = games.find(g => g.id && g.id === location.hash.slice(1)); if (g) openGame(g); }
+addEventListener('hashchange', openFromAddress);
+openFromAddress();
+// ---------- ostatnie zmiany ----------
+document.getElementById('news').replaceChildren(...(window.NEWS || []).map(n => {
+  const row = make('li'), time = make('time', '', new Date(n.date + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })), text = make('div', 'news-text');
+  const g = games.find(g => g.id && g.id === n.id); time.dateTime = n.date;
+  let title = make('b', '', n.title);
+  if (g) { title = make('button', 'link', n.title); title.type = 'button'; title.onclick = () => openGame(g); }
+  text.append(title); if (n.text) text.append(make('span', '', n.text));
+  row.append(time, make('span', 'news-kind ' + n.kind, n.label), text); return row;
+}));
+// ---------- zgoda na statystyki ----------
+const consent = document.getElementById('consent');
+function answerStats(a){
+  try { localStorage.setItem('stats', a); } catch (e) {}
+  consent.hidden = true;
+  if (a === 'yes') { startStats(); return; }
+  window['ga-disable-' + GA_ID] = true;
+  document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => n.startsWith('_ga')).forEach(n => ['', '; domain=' + location.hostname].forEach(d => { document.cookie = n + '=; path=/; max-age=0' + d; }));
 }
+consent.querySelectorAll('button').forEach(b => b.addEventListener('click', () => answerStats(b.dataset.stats)));
+document.getElementById('stats-again').addEventListener('click', () => { consent.hidden = false; consent.querySelector('button').focus(); });
+if (!statsAnswer()) consent.hidden = false;
 </script>
 </body>
 </html>
