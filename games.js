@@ -10,6 +10,8 @@ window.GAMES = [
  {"title": "Aggression: Europe Under Fire", "year": "2008", "dev": "LESTA STUDIO", "stores": ["Steam"], "status": "ready", "thumb": "aggression.jpg"},
  {"title": "AI Invasion", "year": "2015", "dev": "GAMEART STUDIO GMBH", "stores": ["Steam"], "status": "ready", "thumb": "aiinv.jpg"},
  {"title": "AI Space Corps", "year": "2016", "dev": "GAMEART STUDIO GMBH", "stores": ["Steam"], "status": "ready", "thumb": "aisc.jpg"},
+ {"title": "AI War: Fleet Command", "year": "2009", "dev": "ARCEN GAMES", "stores": ["Steam"], "status": "ready", "thumb": "aiwar.jpg"},
+ {"title": "AI: Rampage", "year": "2016", "dev": "SEKERIN PRODUCTIONS", "stores": ["Steam"], "status": "ready", "thumb": "airampage.jpg"},
  {"title": "Alien Shooter", "year": "2003", "dev": "SIGMA TEAM INC.", "stores": ["Steam"], "status": "ready", "thumb": "alienshooter.jpg"},
  {"title": "Alien Shooter 2: Conscription", "year": "2010", "dev": "SIGMA TEAM INC.", "stores": ["Steam"], "status": "ready", "thumb": "alienshooter2conscription.jpg"},
  {"title": "Alien Shooter 2: Reloaded", "year": "2009", "dev": "SIGMA TEAM INC.", "stores": ["Steam"], "status": "ready", "thumb": "alienshooter2reloaded.jpg"},
