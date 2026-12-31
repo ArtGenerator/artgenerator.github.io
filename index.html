@@ -44,7 +44,11 @@ header p{margin-top:8px;color:#888;font-size:.9em;letter-spacing:1px;text-transf
 .nav-line{display:flex;justify-content:center;gap:30px;padding:12px;background:#111;border-bottom:1px solid #1f1f1f;font-size:.8em;text-transform:uppercase}
 .nav-line a{color:#888;text-decoration:none}
 .nav-line a:hover{color:#cc0000}
-main{max-width:900px;margin:40px auto;padding:0 20px}
+main{max-width:900px;margin:40px auto;padding:0 20px;position:relative}
+.visits{background:#111;border:1px solid #1f1f1f;border-top:3px solid #cc0000;border-radius:4px;padding:20px 16px;margin-bottom:50px;text-align:center;font-size:.85em;line-height:1.6;color:#aaa}
+.visits[hidden]{display:none}
+.visits b{display:block;margin:4px 0;font-size:2em;line-height:1.25;font-weight:700;color:#fff}
+@media(min-width:1340px){.visits{position:absolute;top:40px;right:calc(100% + 4px);width:190px;margin:0}}
 .section-title{font-size:.75em;letter-spacing:3px;text-transform:uppercase;color:#cc0000;margin-bottom:15px;border-bottom:1px solid #1f1f1f;padding-bottom:8px}
 .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:50px}
 .info-box{background:#111;border:1px solid #1f1f1f;padding:18px;border-radius:4px;text-align:center}
@@ -220,6 +224,7 @@ button:focus-visible,a:focus-visible,.game-list:focus-visible{outline:2px solid 
       <p><a href="mailto:trainlabsoft@outlook.com">trainlabsoft@outlook.com</a></p>
     </div>
   </div>
+  <aside class="visits" id="visits" aria-label="Visitor counter" hidden>You are the <b id="visits-number"></b> visitor to our website</aside>
 </main>
 <footer>
   <p>TrainLab © 2026  ·  <span id="footer-rights">All rights reserved</span>  ·  <button type="button" class="foot-link" id="stats-again">Statistics settings</button></p>
@@ -359,6 +364,25 @@ document.getElementById('news').replaceChildren(...(window.NEWS || []).map(n => 
   text.append(title); if (n.text) text.append(make('span', '', n.text));
   row.append(time, make('span', 'news-kind ' + n.kind, n.label), text); return row;
 }));
+// ---------- licznik odwiedzin (Cloudflare, trainlab_public_tools/site_api) ----------
+// Sama liczba, bez ciasteczek i danych o gościu. Odświeżenie strony w tej samej karcie nie liczy się drugi raz,
+// podgląd na własnym komputerze tylko odczytuje. Bez odpowiedzi okienko zostaje ukryte.
+const ordinal = n => n.toLocaleString('en-US') + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+async function countVisit(){
+  const local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  let n = 0;
+  try { n = Number(sessionStorage.getItem('visit')); } catch (e) {}
+  if (!n) {
+    const reply = await fetch('https://trainlabsoft.pages.dev/api/welcome', { method: local ? 'GET' : 'POST' });
+    if (!reply.ok) return;
+    n = (await reply.json()).visits;
+    if (!local) try { sessionStorage.setItem('visit', n); } catch (e) {}
+  }
+  if (!(n > 0)) return;
+  document.getElementById('visits-number').textContent = ordinal(n);
+  document.getElementById('visits').hidden = false;
+}
+countVisit().catch(() => {});
 // ---------- zgoda na statystyki ----------
 const consent = document.getElementById('consent');
 function answerStats(a){
