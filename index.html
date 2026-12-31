@@ -48,7 +48,7 @@ main{max-width:900px;margin:40px auto;padding:0 20px;position:relative}
 .visits{background:#111;border:1px solid #1f1f1f;border-top:3px solid #cc0000;border-radius:4px;padding:20px 16px;margin-bottom:50px;text-align:center;font-size:.85em;line-height:1.6;color:#aaa}
 .visits[hidden]{display:none}
 .visits b{display:block;margin:4px 0;font-size:2em;line-height:1.25;font-weight:700;color:#fff}
-@media(min-width:1340px){.visits{position:absolute;top:40px;right:calc(100% + 4px);width:190px;margin:0}}
+@media(min-width:1340px){.visits{position:absolute;top:40px;right:calc(100% + 4px);width:190px;height:var(--panel);margin:0;padding:0 16px;display:flex;flex-direction:column;justify-content:center}}
 .section-title{font-size:.75em;letter-spacing:3px;text-transform:uppercase;color:#cc0000;margin-bottom:15px;border-bottom:1px solid #1f1f1f;padding-bottom:8px}
 .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:50px}
 .info-box{background:#111;border:1px solid #1f1f1f;padding:18px;border-radius:4px;text-align:center}
@@ -383,6 +383,8 @@ async function countVisit(){
   document.getElementById('visits').hidden = false;
 }
 countVisit().catch(() => {});
+// okno odwiedzin ma zawsze wysokość okna obok
+new ResizeObserver(() => document.getElementById('visits').style.setProperty('--panel', document.querySelector('.app-panel').offsetHeight + 'px')).observe(document.querySelector('.app-panel'));
 // ---------- zgoda na statystyki ----------
 const consent = document.getElementById('consent');
 function answerStats(a){
